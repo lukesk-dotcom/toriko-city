@@ -25,6 +25,17 @@
     .backdrop-building.b1 { left:1%;height:42%;width:14%; }.backdrop-building.b2 { left:16%;height:58%;width:12%; }.backdrop-building.b3 { left:29%;height:35%;width:13%; }.backdrop-building.b4 { left:43%;height:72%;width:14%; }.backdrop-building.b5 { left:59%;height:48%;width:12%; }.backdrop-building.b6 { left:72%;height:63%;width:13%; }.backdrop-building.b7 { left:87%;height:40%;width:12%; }
     .backdrop-particles { position:absolute;inset:0;background:radial-gradient(2px 2px at 14% 21%,#ff70ce 50%,transparent 100%),radial-gradient(2px 2px at 76% 18%,#62ddff 50%,transparent 100%),radial-gradient(2px 2px at 45% 37%,#c47cff 50%,transparent 100%),radial-gradient(2px 2px at 90% 44%,#ff70ce 50%,transparent 100%),radial-gradient(2px 2px at 24% 57%,#62ddff 50%,transparent 100%);animation:city-glow 4s ease-in-out infinite alternate; }
     @keyframes city-glow { to { opacity:.45; } }
+    .backdrop-skyline:before { content:"";position:absolute;left:-8%;right:-8%;bottom:-4%;height:54%;background:
+      linear-gradient(90deg,transparent 2%,rgba(56,189,248,.18) 2% 3%,transparent 3% 7%,
+      rgba(255,74,182,.18) 7% 8%,transparent 8% 13%,rgba(150,71,255,.18) 13% 14%,transparent 14% 18%,
+      rgba(56,189,248,.18) 18% 19%,transparent 19% 24%,rgba(255,74,182,.18) 24% 25%,transparent 25% 31%,
+      rgba(150,71,255,.18) 31% 32%,transparent 32% 38%,rgba(56,189,248,.18) 38% 39%,transparent 39% 45%,
+      rgba(255,74,182,.18) 45% 46%,transparent 46% 53%,rgba(150,71,255,.18) 53% 54%,transparent 54% 61%,
+      rgba(56,189,248,.18) 61% 62%,transparent 62% 68%,rgba(255,74,182,.18) 68% 69%,transparent 69% 76%,
+      rgba(150,71,255,.18) 76% 77%,transparent 77% 84%,rgba(56,189,248,.18) 84% 85%,transparent 85% 92%,
+      rgba(255,74,182,.18) 92% 93%,transparent 93%);
+      filter:drop-shadow(0 0 12px rgba(211,71,255,.34)); }
+    .backdrop-skyline:after { content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:repeating-linear-gradient(90deg,rgba(56,189,248,.35) 0 2px,transparent 2px 18px),linear-gradient(180deg,transparent,rgba(7,7,20,.95));box-shadow:0 -8px 30px rgba(56,189,248,.12); }
     .app { position:relative;z-index:1;width:min(100%,430px);min-height:100dvh;margin:0 auto;padding-bottom:92px;background:linear-gradient(180deg,rgba(5,5,16,.38),rgba(5,5,16,.72)); }
     .hud { position:sticky; top:0; z-index:30; display:flex; flex-wrap:wrap; gap:8px; align-items:center; min-height:72px; padding:8px max(12px,env(safe-area-inset-left)); padding-right:max(12px,env(safe-area-inset-right)); border-bottom:1px solid var(--line); background:rgba(7,6,20,.91); backdrop-filter:blur(16px); }
     .brand-mini { width:44px;height:44px;flex:none;border:1px solid rgba(246,201,75,.55);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-weight:950;box-shadow:0 0 18px rgba(246,201,75,.12); }
@@ -101,6 +112,24 @@
     .lang-grid button.active { border-color:var(--gold);color:var(--gold); }
     .toast { position:fixed;z-index:90;left:50%;bottom:92px;transform:translate(-50%,20px);width:max-content;max-width:calc(100% - 24px);border:1px solid var(--line);border-radius:999px;background:#151d28;padding:12px 16px;opacity:0;pointer-events:none;transition:.22s;box-shadow:0 12px 40px #000; }
     .toast.show { opacity:1;transform:translate(-50%,0); }
+    .screen-title { margin:4px 0 6px;font-size:34px;line-height:1; }
+    .world-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0; }
+    .world-card { position:relative;min-height:112px;border:1px solid var(--line);border-radius:17px;padding:13px 11px;text-align:left;color:var(--text);overflow:hidden;background:#101522;box-shadow:inset 0 -38px 50px rgba(0,0,0,.18); }
+    .world-card:after { content:"";position:absolute;width:70px;height:70px;border-radius:50%;right:-24px;bottom:-28px;background:var(--world-color);filter:blur(16px);opacity:.55; }
+    .world-card strong { position:relative;z-index:1;display:block;font-size:14px;line-height:1.15; }
+    .world-card span { position:relative;z-index:1;display:block;margin-top:7px;color:rgba(255,255,255,.68);font-size:11px; }
+    .world-card.selected { border-color:var(--world-color);box-shadow:0 0 18px color-mix(in srgb,var(--world-color) 38%,transparent),inset 0 0 0 1px var(--world-color); }
+    .places-title { margin:18px 0 8px;color:var(--gold);font-size:12px;letter-spacing:.12em;text-transform:uppercase; }
+    .state-search { margin:12px 0 16px; }
+    .state-map { position:relative;width:280px;height:280px;margin:18px auto 20px;border:1px solid rgba(56,189,248,.28);border-radius:50%;background:radial-gradient(circle,rgba(246,201,75,.12) 0 19%,transparent 20%),repeating-radial-gradient(circle,rgba(56,189,248,.08) 0 2px,transparent 3px 38px),linear-gradient(145deg,rgba(56,189,248,.08),rgba(255,77,103,.06));box-shadow:0 0 35px rgba(56,189,248,.12),inset 0 0 35px rgba(255,77,103,.08); }
+    .state-map:before,.state-map:after { content:"";position:absolute;left:50%;top:50%;width:78%;height:78%;transform:translate(-50%,-50%) rotate(45deg);border:1px solid rgba(255,255,255,.08);border-radius:24%; }
+    .state-map:after { transform:translate(-50%,-50%) rotate(-45deg); }
+    .state-center { position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:118px;height:118px;border:1px solid rgba(246,201,75,.48);border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle,#171329,#080915);box-shadow:0 0 24px rgba(246,201,75,.14); }
+    .state-center strong { display:block;color:var(--gold);font-size:28px; }.state-center span { display:block;font-size:11px;font-weight:900;letter-spacing:.08em; }
+    .state-dot { position:absolute;z-index:3;width:42px;height:42px;border:1px solid rgba(56,189,248,.48);border-radius:50%;background:#0b1020;color:var(--text);font-size:11px;font-weight:950;padding:0;box-shadow:0 0 14px rgba(56,189,248,.14); }
+    .state-dot.selected { border-color:var(--gold);color:var(--gold);box-shadow:0 0 18px rgba(246,201,75,.34); }
+    .state-dot[data-state-number="1"]{left:119px;top:-21px}.state-dot[data-state-number="2"]{right:14px;top:35px}.state-dot[data-state-number="3"]{right:-21px;top:119px}.state-dot[data-state-number="4"]{right:14px;bottom:35px}.state-dot[data-state-number="5"]{left:119px;bottom:-21px}.state-dot[data-state-number="6"]{left:14px;bottom:35px}.state-dot[data-state-number="7"]{left:-21px;top:119px}.state-dot[data-state-number="8"]{left:14px;top:35px}
+    .explore-card { margin-top:12px;text-align:center;border:1px solid rgba(246,201,75,.38);background:linear-gradient(135deg,rgba(246,201,75,.12),rgba(150,71,255,.12)); }
     @media (max-width:520px) {
       .brand-mini { width:40px;height:40px }.hud-btn { min-width:34px;height:36px;font-size:11px }
       main { padding:10px }.hero { min-height:250px;padding:18px }.grid3 { gap:7px }.stat { padding:12px 5px }
@@ -177,16 +206,32 @@
 
       <section class="screen" id="screen-worlds">
         <div class="card section">
-          <span class="kicker">SVĚTY G77</span><h1>SVĚTY</h1>
-          <p class="muted">Vyber místo, do kterého chceš vstoupit.</p>
+          <span class="kicker">SVĚTY G77</span><h1 class="screen-title">SVĚTY</h1>
+          <p class="muted">6 světů, nekonečné možnosti.</p>
           <div id="worldList"></div>
+          <div class="places-title">Místa ve městě</div>
+          <div id="placeList"></div>
+          <button class="secondary full explore-card" id="exploreWorlds" type="button">PROZKOUMEJ VŠECHNY SVĚTY</button>
         </div>
       </section>
 
       <section class="screen" id="screen-states">
         <div class="card section">
-          <span class="kicker">KOMUNITA G77</span><h1>STÁTY</h1>
-          <p class="muted">Vyber stát pro svůj profil.</p>
+          <span class="kicker">KOMUNITA G77</span><h1 class="screen-title">STÁTY</h1>
+          <p class="muted">77 států, jedna rodina.</p>
+          <input class="state-search" id="stateSearch" type="search" autocomplete="off" placeholder="Hledat stát...">
+          <div class="state-map" aria-label="Mapa států">
+            <div class="state-center"><div><strong>77</strong><span>TORIVARA</span></div></div>
+            <button class="state-dot" type="button" data-state-number="1" data-country-choice="Česko">01</button>
+            <button class="state-dot" type="button" data-state-number="2" data-country-choice="Japonsko">02</button>
+            <button class="state-dot" type="button" data-state-number="3" data-country-choice="Jordánsko">03</button>
+            <button class="state-dot" type="button" data-state-number="4" data-country-choice="Island">04</button>
+            <button class="state-dot" type="button" data-state-number="5" data-country-choice="Kanada">05</button>
+            <button class="state-dot" type="button" data-state-number="6" data-country-choice="Čína">06</button>
+            <button class="state-dot" type="button" data-state-number="7" data-country-choice="Brazílie">07</button>
+            <button class="state-dot" type="button" data-state-number="8" data-country-choice="Jižní Korea">08</button>
+          </div>
+          <p class="muted" id="stateSelection" style="text-align:center">Vyber si svůj stát.</p>
           <div id="countryList"></div>
         </div>
       </section>
@@ -195,11 +240,12 @@
         <div class="card section">
           <span class="kicker">HERNÍ ZÓNA</span><h1>HRA</h1>
           <div class="game-tabs">
-            <button class="secondary selected" type="button" data-game-tab="rondo">RONDO</button>
+            <button class="secondary selected" type="button" data-game-tab="rondo">TORIKO ARENA</button>
             <button class="secondary" type="button" data-game-tab="core">T-CORE</button>
           </div>
           <div class="game-panel active" id="rondoPanel">
-            <h2>RONDO · G77</h2>
+            <h2>TORIKO ARENA</h2>
+            <p class="muted">BLUE vs RED · TOČIT KOLEM</p>
             <p class="muted">Vyber svou zónu ve městě.</p>
             <div id="gameZones"></div>
           </div>
@@ -272,11 +318,21 @@
       const countries = ["Afghánistán","Albánie","Alžírsko","Angola","Argentina","Arménie","Austrálie","Ázerbájdžán","Bahamy","Bahrajn","Bangladéš","Belgie","Belize","Bělorusko","Benin","Bhútán","Bolívie","Bosna a Hercegovina","Botswana","Brazílie","Brunej","Bulharsko","Burkina Faso","Burundi","Čad","Černá Hora","Česko","Čína","Dánsko","Dominikánská republika","Ekvádor","Egypt","Estonsko","Etiopie","Filipíny","Finsko","Francie","Gabon","Gruzie","Ghana","Guatemala","Honduras","Chile","Chorvatsko","Indie","Indonésie","Irák","Írán","Irsko","Island","Itálie","Izrael","Japonsko","Jemen","Jihoafrická republika","Jižní Korea","Jordánsko","Kanada","Kazachstán","Keňa","Kolumbie","Kostarika","Kypr","Litva","Lotyšsko","Lucembursko","Maďarsko","Mexiko","Moldavsko","Německo","Nizozemsko","Norsko","Nový Zéland","Polsko","Portugalsko","Slovensko","Slovinsko"];
       const languages = ["Afrikánština","Albanština","Amharština","Arabština","Arménština","Ázerbájdžánština","Baskičtina","Běloruština","Bengálština","Bosenština","Bulharština","Čeština","Čínština","Dánština","Angličtina","Estonština","Filipínština","Finština","Francouzština","Galicijština","Gruzinština","Haitština","Hebrejština","Hindština","Holandština","Chorvatština","Igbo","Indonéština","Irština","Islandština","Japonština","Jávština","Jidiš","Kannada","Katalánština","Kazachština","Khmerština","Korejština","Kurdština","Kyrgyzština","Laoština","Latinština","Litevština","Lotyština","Luxemburština","Maďarština","Makedonština","Malajština","Malajálamština","Malgaština","Maltština","Maorština","Maráthština","Mongolština","Nepálština","Norština","Paštština","Perština","Polština","Portugalština","Punjábština","Rétorománština","Rumunština","Ruština","Sinhálština","Slovenština","Slovinština","Somálština","Svahilština","Španělština","Švédština","Tamilština","Thajština","Turečtina","Ukrajinština","Urdu","Vietnamština"];
       const ranks = ["Učeň","Tvůrce","Stavitel","Boss Top 100 Elite","Toriko Top 10 Elite","Koudy Král Founder"];
-      const zones = ["G77 Rondo","Severní park","Jižní most","Modrá čtvrť","Červená ulice","Centrál","Průmyslový kruh","Zlatý trh","Zahradní pás","Náměstí"];
+      const worlds = [
+        {name:"TECH DISTRICT",color:"#38bdf8",note:"Neonová technologie"},
+        {name:"BIO DISTRICT",color:"#58d68d",note:"Zelené projekty"},
+        {name:"ENERGY SECTOR",color:"#f6c94b",note:"Síla města"},
+        {name:"VIP SPHERE",color:"#b66cff",note:"Exkluzivní svět"},
+        {name:"CASINO DISTRICT",color:"#ff4d67",note:"Pouze 18+"},
+        {name:"NEON DREAM",color:"#ff70ce",note:"Sny po půlnoci"}
+      ];
+      const zones = ["Severní park","Jižní most","Modrá čtvrť","Červená ulice","Centrál","Průmyslový kruh","Zlatý trh","Zahradní pás","Náměstí"];
+      const arenaName = "TORIKO ARENA";
       const defaultState = {
         introSeen:true, coins:1247, tkc:250, water:5, fertilizer:2, energy:10, xp:680, level:12,
         profile:null, bonusDate:null, questDate:null, quests:{day:0, login:false, vote:false},
-        vote:null, blueScore:50, redScore:50, language:"Čeština", sound:true, currentZone:"G77 Rondo",
+        vote:null, blueScore:50, redScore:50, language:"Čeština", sound:true, currentZone:"Centrál",
+        selectedWorld:"TECH DISTRICT", selectedCountry:null,
         founderTaken:0, nextFounder:1
       };
       const load = () => {
@@ -404,7 +460,7 @@
         const g77Number=`077-${id.suffix}`;
         const longId=`77-${id.team}-${id.letter}-${id.suffix}`;
         el("profileSummary").innerHTML=`
-          <span class="kicker">${getRank()}</span><h2>${p.nickname||"Hráč"} <span class="badge">${p.team||"BLUE"} · ${p.zone||"G77 Rondo"}</span></h2>
+          <span class="kicker">${getRank()}</span><h2>${p.nickname||"Hráč"} <span class="badge">${p.team||"BLUE"} · ${p.zone||"Centrál"}</span></h2>
           <p><strong>${g77Id}</strong><br><span class="muted">${g77Number} · ${longId}</span></p>
           ${p.founder?'<span class="badge">Founder · '+p.founderNumber+'/100</span>':'<span class="badge">'+(100-state.founderTaken)+' volných Founder míst</span>'}
           <button class="secondary" id="certificateBtn" style="margin-top:12px" type="button">Otevřít certifikát</button>`;
@@ -415,7 +471,7 @@
         const p=state.profile,id=generateId(p);
         el("certificate").innerHTML=`<div class="profile-card card" style="padding:20px">
           <span class="kicker">OFICIÁLNÍ G77 CERTIFIKÁT</span><h2>${p.nickname||"Hráč"}</h2>
-          <p><strong>Rank:</strong> ${getRank()}</p><p><strong>Zóna:</strong> ${p.zone||"G77 Rondo"}</p>
+          <p><strong>Rank:</strong> ${getRank()}</p><p><strong>Zóna:</strong> ${p.zone||"Centrál"}</p>
           <p><strong>Datum:</strong> ${new Date().toLocaleDateString("cs-CZ")}</p>
           <p><strong>G77 ID:</strong> G77-${id.countryCode}-${id.team}-${id.letter}-${id.suffix}</p>
           <p><strong>G77 číslo:</strong> 077-${id.suffix}</p>
@@ -433,13 +489,27 @@
       function openModal(id){el(id).classList.add("open");}
       function closeModal(id){el(id).classList.remove("open");}
       function renderWorlds() {
-        el("worldList").innerHTML=zones.map(zone=>`<button class="list-button ${zone===state.currentZone?"selected":""}" type="button" data-world-zone="${zone}">${zone} <span class="muted">· Otevřít v Hře</span></button>`).join("");
+        el("worldList").innerHTML=`<div class="world-grid">${worlds.map(world=>`
+          <button class="world-card ${world.name===state.selectedWorld?"selected":""}" type="button"
+            data-world-choice="${world.name}" style="--world-color:${world.color}">
+            <strong>${world.name}</strong><span>${world.note}</span>
+          </button>`).join("")}</div>`;
+        el("placeList").innerHTML=zones.map(zone=>`<button class="list-button ${zone===state.currentZone?"selected":""}" type="button" data-world-zone="${zone}">${zone} <span class="muted">· Otevřít v Hře</span></button>`).join("");
       }
       function renderGameZones() {
         el("gameZones").innerHTML=zones.map(zone=>`<button class="list-button ${zone===state.currentZone?"selected":""}" type="button" data-game-zone="${zone}">${zone}${zone===state.currentZone?" · Tvoje zóna":""}</button>`).join("");
       }
       function renderCountries() {
-        el("countryList").innerHTML=`<div class="country-grid">${countries.map(country=>`<button class="list-button ${country===state.profile?.country?"selected":""}" type="button" data-country-choice="${country}">${country}</button>`).join("")}</div>`;
+        const query=(el("stateSearch")?.value||"").trim().toLocaleLowerCase("cs");
+        const filtered=countries.filter(country=>country.toLocaleLowerCase("cs").includes(query));
+        el("countryList").innerHTML=`<div class="country-grid">${filtered.map(country=>`<button class="list-button ${country===state.selectedCountry?"selected":""}" type="button" data-country-choice="${country}">${country}</button>`).join("")}</div>`;
+        el("stateSelection").textContent=state.selectedCountry?`Vybraný stát: ${state.selectedCountry}`:"Vyber si svůj stát.";
+        $$(".state-dot").forEach(button=>button.classList.toggle("selected",button.dataset.countryChoice===state.selectedCountry));
+      }
+      function selectWorld(worldName) {
+        if(!worlds.some(world=>world.name===worldName))return;
+        state.selectedWorld=worldName;
+        save();renderWorlds();beep(520);toast("Svět vybrán: "+worldName);
       }
       function selectZone(zone) {
         state.currentZone=zone;
@@ -449,12 +519,13 @@
       function selectCountry(country) {
         const index=countries.indexOf(country);
         if(index<0)return;
+        state.selectedCountry=country;
         el("country").value=country;
         if(state.profile) {
           state.profile.country=country;
           state.profile.countryCode=index<26?String.fromCharCode(65+index):"X";
-          save();renderProfile();
         }
+        save();renderProfile();
         renderCountries();beep(520);toast("Stát vybrán: "+country);
       }
 
@@ -468,6 +539,7 @@
         el("country").value=state.profile.country||countries[27];
         el("letter").value=state.profile.letter||"A";
         el("zone").value=state.profile.zone||zones[0];
+        state.selectedCountry=state.profile.country||state.selectedCountry;
         $$("[data-team]").forEach(b=>b.classList.toggle("selected",b.dataset.team===state.profile.team));
       } else {
         el("country").value=countries[27];el("letter").value="A";el("zone").value=zones[0];
@@ -499,15 +571,24 @@
         el("corePanel").classList.toggle("active",core);
       }));
       el("worldList").addEventListener("click",event=>{
+        const worldButton=event.target.closest("[data-world-choice]");
+        if(worldButton){selectWorld(worldButton.dataset.worldChoice);return;}
+      });
+      el("placeList").addEventListener("click",event=>{
         const button=event.target.closest("[data-world-zone]");if(!button)return;
         selectZone(button.dataset.worldZone);openTab("game");
       });
+      el("exploreWorlds").addEventListener("click",()=>openTab("game"));
       el("gameZones").addEventListener("click",event=>{
         const button=event.target.closest("[data-game-zone]");if(button)selectZone(button.dataset.gameZone);
       });
       el("countryList").addEventListener("click",event=>{
         const button=event.target.closest("[data-country-choice]");if(button)selectCountry(button.dataset.countryChoice);
       });
+      el("stateSearch").addEventListener("input",renderCountries);
+      $$(".state-dot").forEach(button=>button.addEventListener("click",()=>{
+        selectCountry(button.dataset.countryChoice);
+      }));
 
       el("bonusBtn").addEventListener("click",()=>{
         if(state.bonusDate===today())return;
