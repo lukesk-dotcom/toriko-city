@@ -129,6 +129,30 @@
     .state-dot { position:absolute;z-index:3;width:42px;height:42px;border:1px solid rgba(56,189,248,.48);border-radius:50%;background:#0b1020;color:var(--text);font-size:11px;font-weight:950;padding:0;box-shadow:0 0 14px rgba(56,189,248,.14); }
     .state-dot.selected { border-color:var(--gold);color:var(--gold);box-shadow:0 0 18px rgba(246,201,75,.34); }
     .state-dot[data-state-number="1"]{left:119px;top:-21px}.state-dot[data-state-number="2"]{right:14px;top:35px}.state-dot[data-state-number="3"]{right:-21px;top:119px}.state-dot[data-state-number="4"]{right:14px;bottom:35px}.state-dot[data-state-number="5"]{left:119px;bottom:-21px}.state-dot[data-state-number="6"]{left:14px;bottom:35px}.state-dot[data-state-number="7"]{left:-21px;top:119px}.state-dot[data-state-number="8"]{left:14px;top:35px}
+    #screen-states .section { padding-top:30px; }
+    .state-map { margin-top:38px; }
+    .arena-card { overflow:hidden; }
+    .arena-heading { text-align:center;margin:2px 0 14px; }
+    .arena-heading h2 { margin:4px 0 2px;font-size:30px;letter-spacing:.08em; }
+    .arena-versus { display:grid;grid-template-columns:1fr 56px 1fr;align-items:center;gap:8px;margin:10px 0 14px; }
+    .arena-side { min-height:82px;border:1px solid var(--line);border-radius:16px;background:#090d13;font-size:18px;font-weight:950;display:grid;place-items:center;color:var(--text); }
+    .arena-side[data-arena-side="BLUE"].selected { border-color:var(--blue);color:var(--blue);box-shadow:0 0 18px rgba(56,189,248,.24);background:rgba(56,189,248,.09); }
+    .arena-side[data-arena-side="RED"].selected { border-color:var(--red);color:var(--red);box-shadow:0 0 18px rgba(255,77,103,.24);background:rgba(255,77,103,.09); }
+    .arena-vs { text-align:center;color:var(--muted);font-weight:950; }
+    .bet-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0 14px; }
+    .bet-grid button { min-height:48px;border:1px solid var(--line);border-radius:12px;background:#090d13;color:var(--text);font-weight:950; }
+    .bet-grid button.selected { border-color:var(--green);color:var(--green);box-shadow:0 0 16px rgba(88,214,141,.16);background:rgba(88,214,141,.08); }
+    .spin-button { width:100%;min-height:58px;border:0;border-radius:16px;background:linear-gradient(135deg,#76e5a4,#42b96f);color:#06210f;font-size:17px;font-weight:950;letter-spacing:.04em; }
+    .spin-button:disabled { opacity:.72; }
+    .arena-result { min-height:24px;margin:11px 0 0;text-align:center;font-size:15px;font-weight:950; }
+    .arena-result.win { color:var(--green); }.arena-result.loss { color:var(--red); }.arena-result.error { color:var(--gold); }
+    .arena-wheel { height:8px;border-radius:999px;margin:12px 0;background:linear-gradient(90deg,var(--blue) 0 50%,var(--red) 50% 100%);opacity:.3;transition:.12s; }
+    .arena-wheel.spinning { opacity:1;animation:wheel-pulse .18s linear infinite alternate; }
+    @keyframes wheel-pulse { to { filter:brightness(1.8);transform:scaleY(1.8); } }
+    .arena-cards { display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px; }
+    .arena-card-button { min-height:116px;border:1px solid var(--line);border-radius:16px;padding:13px;text-align:left;color:var(--text);background:linear-gradient(145deg,#111827,#090d13);font-weight:900; }
+    .arena-card-button span { display:block;margin-top:8px;color:var(--muted);font-size:11px;font-weight:700;line-height:1.4; }
+    .arena-subpage { display:none; }.arena-subpage.active { display:block; }
     .explore-card { margin-top:12px;text-align:center;border:1px solid rgba(246,201,75,.38);background:linear-gradient(135deg,rgba(246,201,75,.12),rgba(150,71,255,.12)); }
     @media (max-width:520px) {
       .brand-mini { width:40px;height:40px }.hud-btn { min-width:34px;height:36px;font-size:11px }
@@ -244,9 +268,30 @@
             <button class="secondary" type="button" data-game-tab="core">T-CORE</button>
           </div>
           <div class="game-panel active" id="rondoPanel">
-            <h2>TORIKO ARENA</h2>
-            <p class="muted">BLUE vs RED · TOČIT KOLEM</p>
-            <p class="muted">Vyber svou zónu ve městě.</p>
+            <div class="arena-heading"><span class="kicker">HERNÍ ZÓNA</span><h2>TORIKO ARENA</h2></div>
+            <div class="arena-card">
+              <div class="arena-versus">
+                <button class="arena-side" type="button" data-arena-side="BLUE">BLUE</button>
+                <span class="arena-vs">VS</span>
+                <button class="arena-side" type="button" data-arena-side="RED">RED</button>
+              </div>
+              <div class="bet-grid" aria-label="Výběr sázky">
+                <button type="button" data-arena-bet="7">7</button>
+                <button type="button" data-arena-bet="77">77</button>
+                <button type="button" data-arena-bet="177">177</button>
+                <button type="button" data-arena-bet="777">777</button>
+              </div>
+              <div class="arena-wheel" id="arenaWheel" aria-hidden="true"></div>
+              <button class="spin-button" id="spinArena" type="button">TOČIT KOLEM</button>
+              <div class="arena-result" id="arenaResult" role="status" aria-live="polite"></div>
+            </div>
+            <div class="arena-cards">
+              <button class="arena-card-button" type="button" data-arena-modal="ELITE">TORIKO ELITE CHALLENGE<span>Exkluzivní soupeření pro elitu</span></button>
+              <button class="arena-card-button" type="button" data-arena-modal="LIVE">LIVE STREAM 2-100<span>Živý přenos hráčů 2 až 100</span></button>
+              <button class="arena-card-button" type="button" data-arena-subpage="CORE">CORE REACTOR<span>Otevřít podstránku</span></button>
+              <button class="arena-card-button" type="button" data-arena-subpage="SUNSET">SUNSET SESSION<span>Otevřít podstránku</span></button>
+            </div>
+            <p class="muted" style="margin-top:12px">Vyber svou zónu ve městě.</p>
             <div id="gameZones"></div>
           </div>
           <div class="game-panel" id="corePanel">
@@ -254,6 +299,14 @@
             <p class="muted">Tvůj společný zůstatek T-CORE.</p>
             <div class="stat"><strong id="coreBalance">250</strong><span>TKC</span></div>
             <button class="secondary full" type="button" id="coreBagBtn" style="margin-top:10px">Otevřít batoh</button>
+          </div>
+          <div class="arena-subpage" id="arenaSubpage">
+            <button class="secondary" type="button" id="arenaBack">Zpět</button>
+            <div class="card section" style="margin-top:10px">
+              <span class="kicker">TORIKO ARENA</span>
+              <h2 id="arenaSubpageTitle"></h2>
+              <p class="muted">Připravuje se v Etape E</p>
+            </div>
           </div>
         </div>
       </section>
@@ -309,6 +362,22 @@
     </div>
   </div>
 
+  <div class="modal-backdrop" id="eliteModal" role="dialog" aria-modal="true" aria-label="TORIKO ELITE CHALLENGE">
+    <div class="modal">
+      <div class="modal-head"><div><span class="kicker">TORIKO ARENA</span><h2>TORIKO ELITE CHALLENGE</h2></div><button class="close" data-close="eliteModal">×</button></div>
+      <p class="muted">Exkluzivní výzva pro nejlepší hráče města. Soutěž, sleduj své statistiky a ukaž, že patříš mezi elitu.</p>
+      <button class="primary full" type="button" data-close="eliteModal">Zavřít</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="liveModal" role="dialog" aria-modal="true" aria-label="LIVE STREAM 2-100">
+    <div class="modal">
+      <div class="modal-head"><div><span class="kicker">TORIKO ARENA</span><h2>LIVE STREAM 2-100</h2></div><button class="close" data-close="liveModal">×</button></div>
+      <p class="muted">Živý přenos hráčů od 2 do 100. Sleduj souboje BLUE a RED přímo z TORIKO ARENY.</p>
+      <button class="primary full" type="button" data-close="liveModal">Zavřít</button>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script>
@@ -333,7 +402,7 @@
         profile:null, bonusDate:null, questDate:null, quests:{day:0, login:false, vote:false},
         vote:null, blueScore:50, redScore:50, language:"Čeština", sound:true, currentZone:"Centrál",
         selectedWorld:"TECH DISTRICT", selectedCountry:null,
-        founderTaken:0, nextFounder:1
+        founderTaken:0, nextFounder:1, arenaSide:"BLUE", arenaBet:7
       };
       const load = () => {
         try { return {...defaultState, ...JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")}; }
@@ -418,6 +487,53 @@
           <div class="stat"><strong>${state.water}</strong><span>Voda</span></div>
           <div class="stat"><strong>${state.fertilizer}</strong><span>Hnojivo</span></div>
           <div class="stat"><strong>${state.energy}/10</strong><span>Energie</span></div>`;
+      }
+      function updateArena() {
+        $$("[data-arena-side]").forEach(button=>button.classList.toggle("selected",button.dataset.arenaSide===state.arenaSide));
+        $$("[data-arena-bet]").forEach(button=>button.classList.toggle("selected",Number(button.dataset.arenaBet)===state.arenaBet));
+      }
+      function spinArena() {
+        if(el("spinArena").disabled)return;
+        const bet=Number(state.arenaBet)||7;
+        if(state.coins<bet) {
+          el("arenaResult").className="arena-result error";
+          el("arenaResult").textContent="Nemas dost coinu";
+          beep(220);
+          return;
+        }
+        state.coins-=bet;
+        save();
+        updateHud();
+        el("spinArena").disabled=true;
+        el("arenaWheel").classList.add("spinning");
+        el("arenaResult").className="arena-result";
+        el("arenaResult").textContent="Kolo se točí...";
+        const selectedSide=state.arenaSide;
+        let alternate=selectedSide==="BLUE"?"RED":"BLUE";
+        const spinTimer=setInterval(()=>{
+          alternate=alternate==="BLUE"?"RED":"BLUE";
+          el("arenaResult").textContent=alternate;
+          beep(alternate==="BLUE"?520:380);
+        },180);
+        setTimeout(()=>{
+          clearInterval(spinTimer);
+          el("arenaWheel").classList.remove("spinning");
+          const result=Math.random()<0.5?"BLUE":"RED";
+          if(result===selectedSide) {
+            const payout=bet*2;
+            state.coins+=payout;
+            el("arenaResult").className="arena-result win";
+            el("arenaResult").textContent="VYHRA +"+payout+" coinů";
+            chime();
+          } else {
+            el("arenaResult").className="arena-result loss";
+            el("arenaResult").textContent="PROHRA";
+            beep(180);
+          }
+          save();
+          updateHud();
+          el("spinArena").disabled=false;
+        },2200);
       }
       function updateBonus() {
         const claimed=state.bonusDate===today();
@@ -569,7 +685,35 @@
         $$("#screen-game [data-game-tab]").forEach(tab=>tab.classList.toggle("selected",tab===b));
         el("rondoPanel").classList.toggle("active",!core);
         el("corePanel").classList.toggle("active",core);
+        el("arenaSubpage").classList.remove("active");
       }));
+      $$("[data-arena-side]").forEach(button=>button.addEventListener("click",()=>{
+        state.arenaSide=button.dataset.arenaSide;
+        save();updateArena();beep(state.arenaSide==="BLUE"?520:380);
+      }));
+      $$("[data-arena-bet]").forEach(button=>button.addEventListener("click",()=>{
+        state.arenaBet=Number(button.dataset.arenaBet);
+        save();updateArena();beep(620);
+      }));
+      el("spinArena").addEventListener("click",spinArena);
+      $$(".arena-cards").forEach(container=>container.addEventListener("click",event=>{
+        const modalButton=event.target.closest("[data-arena-modal]");
+        if(modalButton) {
+          openModal(modalButton.dataset.arenaModal==="ELITE"?"eliteModal":"liveModal");
+          return;
+        }
+        const subpageButton=event.target.closest("[data-arena-subpage]");
+        if(subpageButton) {
+          const title=subpageButton.dataset.arenaSubpage==="CORE"?"CORE REACTOR":"SUNSET SESSION";
+          el("arenaSubpageTitle").textContent=title;
+          el("rondoPanel").classList.remove("active");
+          el("arenaSubpage").classList.add("active");
+        }
+      }));
+      el("arenaBack").addEventListener("click",()=>{
+        el("arenaSubpage").classList.remove("active");
+        el("rondoPanel").classList.add("active");
+      });
       el("worldList").addEventListener("click",event=>{
         const worldButton=event.target.closest("[data-world-choice]");
         if(worldButton){selectWorld(worldButton.dataset.worldChoice);return;}
@@ -651,7 +795,7 @@
       });
 
       resetDaily();
-      updateHud();updateBonus();updateVotes();updateQuests();renderProfile();save();
+      updateHud();updateBonus();updateVotes();updateQuests();renderProfile();updateArena();save();
     })();
   </script>
 </body>
