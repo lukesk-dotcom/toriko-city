@@ -153,6 +153,27 @@
     .arena-card-button { min-height:116px;border:1px solid var(--line);border-radius:16px;padding:13px;text-align:left;color:var(--text);background:linear-gradient(145deg,#111827,#090d13);font-weight:900; }
     .arena-card-button span { display:block;margin-top:8px;color:var(--muted);font-size:11px;font-weight:700;line-height:1.4; }
     .arena-subpage { display:none; }.arena-subpage.active { display:block; }
+    .new-year-banner { position:relative;overflow:hidden;margin:0 0 14px;padding:18px;border:1px solid rgba(246,201,75,.48);border-radius:22px;background:linear-gradient(135deg,rgba(246,201,75,.16),rgba(255,77,103,.12) 48%,rgba(56,189,248,.14));text-align:center;box-shadow:0 0 28px rgba(246,201,75,.12); }
+    .new-year-banner h2 { margin:5px 0 10px;font-size:24px;letter-spacing:.08em;color:var(--gold); }
+    .fireworks { position:absolute;inset:0;pointer-events:none;opacity:.7;background:radial-gradient(circle at 18% 35%,#ffe18a 0 2px,transparent 3px),radial-gradient(circle at 82% 28%,#ff70ce 0 2px,transparent 3px),radial-gradient(circle at 62% 70%,#62ddff 0 2px,transparent 3px);animation:fireworks-pulse 1.8s ease-in-out infinite alternate; }
+    @keyframes fireworks-pulse { to { transform:scale(1.12);opacity:.35; } }
+    .profile-card .profile-hero { position:relative;z-index:2;text-align:center;padding:8px 0 16px; }
+    .profile-avatar { width:118px;height:118px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font-size:44px;font-weight:950;border:2px solid var(--blue);background:radial-gradient(circle,rgba(56,189,248,.24),rgba(8,9,20,.96) 68%);box-shadow:0 0 24px rgba(56,189,248,.55),0 0 64px rgba(56,189,248,.22); }
+    .profile-avatar.red { border-color:var(--red);background:radial-gradient(circle,rgba(255,77,103,.24),rgba(8,9,20,.96) 68%);box-shadow:0 0 24px rgba(255,77,103,.55),0 0 64px rgba(255,77,103,.22); }
+    .profile-nickname { margin:8px 0 4px;font-size:32px;line-height:1; }
+    .profile-g77-id { color:var(--gold);font-size:18px;font-weight:950;letter-spacing:.08em; }
+    .profile-meta { margin:12px 0 10px;color:var(--muted);font-size:13px;line-height:1.7; }
+    .profile-badges { display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px 0; }
+    .profile-stats { position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px; }
+    .profile-stats .stat { min-height:70px;padding:10px 5px; }
+    .profile-stats .stat strong { font-size:17px; }
+    .core-reactor { position:relative;width:220px;height:220px;margin:18px auto;border-radius:50%;display:grid;place-items:center;text-align:center;border:3px solid rgba(56,189,248,.8);background:radial-gradient(circle,rgba(56,189,248,.24) 0 18%,rgba(20,17,42,.96) 19% 43%,rgba(56,189,248,.12) 44% 55%,#090d13 56%);box-shadow:0 0 30px rgba(56,189,248,.42),inset 0 0 38px rgba(56,189,248,.28);animation:reactor-pulse 1.3s ease-in-out infinite alternate; }
+    @keyframes reactor-pulse { to { transform:scale(1.025);box-shadow:0 0 48px rgba(56,189,248,.62),inset 0 0 54px rgba(56,189,248,.38); } }
+    .core-reactor strong { display:block;font-size:38px;color:var(--gold); }.core-reactor span { color:var(--muted);font-size:13px;font-weight:900; }
+    .sunset-screen { position:relative;overflow:hidden;margin-top:10px;border:1px solid rgba(255,77,103,.28);border-radius:22px;background:linear-gradient(180deg,#7e3b72 0%,#ff8a55 42%,#39204d 43%,#17152e 100%);min-height:280px;box-shadow:0 18px 50px rgba(0,0,0,.32); }
+    .sunset-screen:after { content:"";position:absolute;left:-10%;right:-10%;bottom:0;height:90px;background:linear-gradient(180deg,transparent,#090a18 44%),repeating-linear-gradient(90deg,#080917 0 20px,#11142a 21px 22px);clip-path:polygon(0 48%,8% 48%,8% 20%,15% 20%,15% 55%,24% 55%,24% 30%,34% 30%,34% 60%,44% 60%,44% 15%,52% 15%,52% 50%,62% 50%,62% 35%,72% 35%,72% 58%,82% 58%,82% 25%,91% 25%,91% 52%,100% 52%,100% 100%,0 100%); }
+    .dj-card { position:absolute;z-index:2;left:18px;right:18px;bottom:18px;padding:14px;border:1px solid rgba(255,255,255,.18);border-radius:18px;background:rgba(8,9,24,.86);backdrop-filter:blur(12px);text-align:center; }
+    .dj-card h2 { margin:4px 0 10px;font-size:22px; }
     .explore-card { margin-top:12px;text-align:center;border:1px solid rgba(246,201,75,.38);background:linear-gradient(135deg,rgba(246,201,75,.12),rgba(150,71,255,.12)); }
     @media (max-width:520px) {
       .brand-mini { width:40px;height:40px }.hud-btn { min-width:34px;height:36px;font-size:11px }
@@ -187,6 +208,13 @@
 
     <main>
       <section class="screen active" id="screen-city">
+        <section class="new-year-banner" id="newYearBanner">
+          <div class="fireworks" aria-hidden="true"></div>
+          <span class="kicker">NOVOROČNÍ AKCE</span>
+          <h2>ŠŤASTNÝ NOVÝ ROK 2027</h2>
+          <p class="muted" id="newYearText">Slavnostní bonus je připravený.</p>
+          <button class="primary full" id="newYearBonusBtn" type="button">NOVOROČNÍ BONUS +2027 COINŮ</button>
+        </section>
         <div class="card hero">
           <div class="skyline" aria-hidden="true">
             <i class="tower t1"></i><i class="tower t2"></i><i class="tower t3"></i><i class="tower t4"></i>
@@ -302,10 +330,25 @@
           </div>
           <div class="arena-subpage" id="arenaSubpage">
             <button class="secondary" type="button" id="arenaBack">Zpět</button>
-            <div class="card section" style="margin-top:10px">
+            <div class="card section" id="coreSubpage" style="margin-top:10px;display:none;text-align:center">
               <span class="kicker">TORIKO ARENA</span>
-              <h2 id="arenaSubpageTitle"></h2>
-              <p class="muted">Připravuje se v Etape E</p>
+              <h2>CORE REACTOR</h2>
+              <div class="core-reactor"><div><strong id="coreEnergyText">10/10</strong><span>Energie</span></div></div>
+              <p class="muted" id="coreChargeStatus">Reaktor je připravený.</p>
+              <button class="primary full" id="coreChargeBtn" type="button">NABÍT ENERGII +1 ZA 77 COINŮ</button>
+              <button class="secondary full" type="button" id="coreBackBtn" style="margin-top:8px">Zpět</button>
+            </div>
+            <div class="card section" id="sunsetSubpage" style="margin-top:10px;display:none">
+              <span class="kicker">TORIKO ARENA</span>
+              <h2>SUNSET SESSION</h2>
+              <div class="sunset-screen">
+                <div class="dj-card">
+                  <span class="kicker">DJ TORIKO</span>
+                  <h2 id="sunsetStatus">Sunset Session</h2>
+                  <button class="primary full" id="sunsetPlayBtn" type="button">PŘEHRÁT</button>
+                </div>
+              </div>
+              <button class="secondary full" type="button" id="sunsetBackBtn" style="margin-top:8px">Zpět</button>
             </div>
           </div>
         </div>
@@ -402,13 +445,15 @@
         profile:null, bonusDate:null, questDate:null, quests:{day:0, login:false, vote:false},
         vote:null, blueScore:50, redScore:50, language:"Čeština", sound:true, currentZone:"Centrál",
         selectedWorld:"TECH DISTRICT", selectedCountry:null,
-        founderTaken:0, nextFounder:1, arenaSide:"BLUE", arenaBet:7
+        founderTaken:0, nextFounder:1, arenaSide:"BLUE", arenaBet:7,
+        newYear2027Claimed:false, arenaWins:0, arenaLosses:0
       };
       const load = () => {
         try { return {...defaultState, ...JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")}; }
         catch (_) { return {...defaultState}; }
       };
       let state = load();
+      let sunsetAudio=null;
       const save = () => localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
       const $ = s => document.querySelector(s);
       const $$ = s => [...document.querySelectorAll(s)];
@@ -522,10 +567,12 @@
           if(result===selectedSide) {
             const payout=bet*2;
             state.coins+=payout;
+            state.arenaWins=(state.arenaWins||0)+1;
             el("arenaResult").className="arena-result win";
             el("arenaResult").textContent="VYHRA +"+payout+" coinů";
             chime();
           } else {
+            state.arenaLosses=(state.arenaLosses||0)+1;
             el("arenaResult").className="arena-result loss";
             el("arenaResult").textContent="PROHRA";
             beep(180);
@@ -540,6 +587,11 @@
         el("bonusBtn").disabled=claimed;
         el("bonusText").textContent=claimed?t("bonusTaken"):t("bonusReady");
         el("bonusBtn").textContent=claimed?"Denní bonus získán":"DENNÍ BONUS ZÍSKAT +177 coinů";
+      }
+      function updateNewYearBonus() {
+        el("newYearBonusBtn").disabled=!!state.newYear2027Claimed;
+        el("newYearText").textContent=state.newYear2027Claimed?"Bonus sebran":"Slavnostní bonus je připravený.";
+        el("newYearBonusBtn").textContent=state.newYear2027Claimed?"BONUS SEBRAN":"NOVOROČNÍ BONUS +2027 COINŮ";
       }
       function updateVotes() {
         const total=state.blueScore+state.redScore;
@@ -572,15 +624,46 @@
         }
         const p=state.profile, id=generateId(p);
         ensureFounder();
-        const g77Id=`G77-${id.countryCode}-${id.team}-${id.letter}-${id.suffix}`;
-        const g77Number=`077-${id.suffix}`;
-        const longId=`77-${id.team}-${id.letter}-${id.suffix}`;
+        const g77Id=`G77-${id.suffix}-${id.letter}`;
+        const escapedNickname=(p.nickname||"Hráč").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"})[char]);
         el("profileSummary").innerHTML=`
-          <span class="kicker">${getRank()}</span><h2>${p.nickname||"Hráč"} <span class="badge">${p.team||"BLUE"} · ${p.zone||"Centrál"}</span></h2>
-          <p><strong>${g77Id}</strong><br><span class="muted">${g77Number} · ${longId}</span></p>
-          ${p.founder?'<span class="badge">Founder · '+p.founderNumber+'/100</span>':'<span class="badge">'+(100-state.founderTaken)+' volných Founder míst</span>'}
-          <button class="secondary" id="certificateBtn" style="margin-top:12px" type="button">Otevřít certifikát</button>`;
-        el("certificateBtn").addEventListener("click",()=>openCertificate());
+          <div class="profile-hero">
+            <span class="kicker">PROFIL G77</span>
+            <div class="profile-avatar ${p.team==="RED"?"red":""}">G77</div>
+            <h2 class="profile-nickname">${escapedNickname}</h2>
+            <div class="profile-g77-id">${g77Id}</div>
+            <div class="profile-meta">${p.country||"Česko"} · Domácí zóna: ${p.zone||"Centrál"}<br>Svět: ${state.selectedWorld}</div>
+            <div class="profile-badges">
+              ${p.founder?'<span class="badge">FOUNDER</span>':'<span class="badge">FOUNDER · '+(100-state.founderTaken)+' míst</span>'}
+              <span class="badge">Lv ${state.level}</span>
+              <span class="badge">${p.team||"BLUE"}</span>
+            </div>
+            <button class="secondary" id="shareG77Id" type="button">SDÍLET MOJE G77 ID</button>
+          </div>
+          <div class="profile-stats">
+            <div class="stat"><strong>${state.coins}</strong><span>Coiny</span></div>
+            <div class="stat"><strong>${state.tkc}</strong><span>TKC</span></div>
+            <div class="stat"><strong>${state.energy}/10</strong><span>Energie</span></div>
+            <div class="stat"><strong>${state.xp}</strong><span>XP</span></div>
+            <div class="stat"><strong>${state.arenaWins||0}</strong><span>Výhry v areně</span></div>
+            <div class="stat"><strong>${state.arenaLosses||0}</strong><span>Prohry v areně</span></div>
+          </div>`;
+        el("shareG77Id").addEventListener("click",()=>shareG77Id(g77Id));
+      }
+      async function shareG77Id(g77Id) {
+        const text=`Moje G77 ID: ${g77Id}`;
+        try {
+          await navigator.clipboard.writeText(text);
+          toast("Zkopírováno.");
+          el("shareG77Id").textContent="ZKOPÍROVÁNO";
+        } catch (_) {
+          const temp=document.createElement("textarea");
+          temp.value=text;temp.style.position="fixed";temp.style.opacity="0";
+          document.body.appendChild(temp);temp.select();
+          try { document.execCommand("copy");toast("Zkopírováno.");el("shareG77Id").textContent="ZKOPÍROVÁNO"; }
+          catch (_) { toast(text); }
+          temp.remove();
+        }
       }
       function openCertificate() {
         if(!state.profile) {toast("Nejdřív nastav profil.");openTab("profile");return;}
@@ -589,12 +672,60 @@
           <span class="kicker">OFICIÁLNÍ G77 CERTIFIKÁT</span><h2>${p.nickname||"Hráč"}</h2>
           <p><strong>Rank:</strong> ${getRank()}</p><p><strong>Zóna:</strong> ${p.zone||"Centrál"}</p>
           <p><strong>Datum:</strong> ${new Date().toLocaleDateString("cs-CZ")}</p>
-          <p><strong>G77 ID:</strong> G77-${id.countryCode}-${id.team}-${id.letter}-${id.suffix}</p>
+          <p><strong>G77 ID:</strong> G77-${id.suffix}-${id.letter}</p>
           <p><strong>G77 číslo:</strong> 077-${id.suffix}</p>
           <p><strong>Dlouhá verze:</strong> 77-${id.team}-${id.letter}-${id.suffix}</p>
           ${p.founder?'<div class="badge">Founder odznak · '+p.founderNumber+'/100</div>':'<div class="badge">Founder · '+(100-state.founderTaken)+' míst volných</div>'}
         </div>`;
         el("certificateModal").classList.add("open");
+      }
+      function updateCoreSubpage() {
+        el("coreEnergyText").textContent=state.energy+"/10";
+        el("coreChargeStatus").textContent=state.energy>=10?"Energie je plná":"Reaktor je připravený.";
+      }
+      function chargeCore() {
+        if(state.energy>=10) {
+          el("coreChargeStatus").textContent="Energie je plná";
+          toast("Energie je plná.");
+          return;
+        }
+        if(state.coins<77) {
+          el("coreChargeStatus").textContent="Nedostatek coinů";
+          toast("Potřebuješ 77 coinů.");
+          beep(220);
+          return;
+        }
+        state.coins-=77;
+        state.energy=Math.min(10,state.energy+1);
+        save();updateHud();updateCoreSubpage();chime();toast("+1 energie · -77 coinů");
+      }
+      async function toggleSunset() {
+        if(sunsetAudio) {
+          try { await sunsetAudio.ctx.close(); } catch (_) {}
+          sunsetAudio=null;
+          el("sunsetPlayBtn").textContent="PŘEHRÁT";
+          el("sunsetStatus").textContent="Sunset Session";
+          toast("Sunset zastaven.");
+          return;
+        }
+        if(!state.sound)toast("Zvuk je vypnutý.");
+        try {
+          const ctx=new (window.AudioContext||window.webkitAudioContext)();
+          await ctx.resume();
+          const master=ctx.createGain();master.gain.value=.045;master.connect(ctx.destination);
+          const filters=[ctx.createBiquadFilter(),ctx.createBiquadFilter()];
+          filters[0].type="lowpass";filters[0].frequency.value=520;
+          filters[1].type="lowpass";filters[1].frequency.value=220;
+          filters.forEach(filter=>filter.connect(master));
+          const oscillators=[ctx.createOscillator(),ctx.createOscillator()];
+          oscillators[0].type="sine";oscillators[0].frequency.value=110;
+          oscillators[1].type="triangle";oscillators[1].frequency.value=164.81;
+          oscillators[0].connect(filters[0]);oscillators[1].connect(filters[1]);
+          oscillators.forEach(osc=>osc.start());
+          sunsetAudio={ctx,master,oscillators};
+          el("sunsetPlayBtn").textContent="ZASTAVIT";
+          el("sunsetStatus").textContent="Sunset hraje";
+        } catch (_) {toast("Zvuk Sunset Session nelze přehrát.");}
       }
       function openTab(tab) {
         $$(".screen").forEach(s=>s.classList.remove("active"));
@@ -704,13 +835,16 @@
         }
         const subpageButton=event.target.closest("[data-arena-subpage]");
         if(subpageButton) {
-          const title=subpageButton.dataset.arenaSubpage==="CORE"?"CORE REACTOR":"SUNSET SESSION";
-          el("arenaSubpageTitle").textContent=title;
+          const isCore=subpageButton.dataset.arenaSubpage==="CORE";
+          el("coreSubpage").style.display=isCore?"block":"none";
+          el("sunsetSubpage").style.display=isCore?"none":"block";
+          if(isCore)updateCoreSubpage();
           el("rondoPanel").classList.remove("active");
           el("arenaSubpage").classList.add("active");
         }
       }));
       el("arenaBack").addEventListener("click",()=>{
+        if(sunsetAudio)el("sunsetPlayBtn").click();
         el("arenaSubpage").classList.remove("active");
         el("rondoPanel").classList.add("active");
       });
@@ -739,6 +873,19 @@
         state.bonusDate=today();state.coins+=177;gainXp(20);state.energy=Math.min(10,state.energy+1);state.quests.day=1;
         if(state.questDate===today()){}else{resetDaily();state.quests.day=1;}
         save();chime();updateHud();updateBonus();updateQuests();toast("+177 coinů · +20 XP");
+      });
+      el("newYearBonusBtn").addEventListener("click",()=>{
+        if(state.newYear2027Claimed)return;
+        state.newYear2027Claimed=true;
+        state.coins+=2027;gainXp(202);
+        save();chime();updateHud();updateNewYearBonus();toast("Bonus sebran · +2027 coinů");
+      });
+      el("coreChargeBtn").addEventListener("click",chargeCore);
+      el("sunsetPlayBtn").addEventListener("click",toggleSunset);
+      el("coreBackBtn").addEventListener("click",()=>el("arenaBack").click());
+      el("sunsetBackBtn").addEventListener("click",()=>{
+        if(sunsetAudio)el("sunsetPlayBtn").click();
+        el("arenaBack").click();
       });
       $$("[data-vote]").forEach(b=>b.addEventListener("click",()=>{
         const team=b.dataset.vote;
@@ -795,7 +942,7 @@
       });
 
       resetDaily();
-      updateHud();updateBonus();updateVotes();updateQuests();renderProfile();updateArena();save();
+      updateHud();updateBonus();updateNewYearBonus();updateVotes();updateQuests();renderProfile();updateArena();save();
     })();
   </script>
 </body>
