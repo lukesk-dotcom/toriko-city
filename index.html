@@ -123,6 +123,7 @@
     #torikoResult { min-height:46px;display:grid;place-items:center;border:1px solid var(--line);border-radius:14px;background:rgba(9,13,19,.78);font-weight:950;margin-bottom:10px; }
     #torikoResult.win { border-color:rgba(88,214,141,.45);color:var(--green);box-shadow:0 0 18px rgba(88,214,141,.12); }
     #torikoResult.loss { border-color:rgba(255,77,103,.38);color:var(--red); }
+    #torikoResult.win,#torikoResult.loss { font-size:clamp(18px,5vw,24px);text-align:center; }
     .toriko-log { display:grid;gap:7px;max-height:168px;overflow:auto;text-align:left; }
     .toriko-log-row { display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:42px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:rgba(9,13,19,.72);font-size:12px; }
     .toriko-log-row strong { color:var(--gold); }
@@ -554,6 +555,7 @@
         founderTaken:0, nextFounder:1, arenaSide:"BLUE", arenaBet:7,
         newYear2027Claimed:false, arenaWins:0, arenaLosses:0,
         torikoBet:77, torikoBank:0, torikoTime:60, torikoLast:null, torikoPaused:false, torikoLog:[],
+        torikoRoundElapsed:0, torikoRoundFinished:false,
         barakLevel:1, installCardDismissed:false
       };
       const load = () => {
@@ -695,7 +697,7 @@
       let torikoTimerInterval=null;
 
       function torikoName() {
-        return state.profile?.nickname?.trim()||"Hráč";
+        return state.profile?.nickname?.trim()||"TORIKO";
       }
       function torikoSaveAndRender() {
         state.torikoBank=Number(state.torikoBank)||0;
@@ -706,17 +708,24 @@
         const degrees=Math.max(0,Math.min(360,(state.torikoTime/60)*360));
         el("torikoClock").style.background=`radial-gradient(circle,#0d1020 0 61%,transparent 62%),conic-gradient(from 0deg,#f6c94b 0deg ${degrees}deg,#242936 ${degrees}deg 360deg)`;
         el("torikoLog").innerHTML=(state.torikoLog||[]).slice(0,8).map(row=>`<div class="toriko-log-row"><span>${row.name}</span><strong>+${row.amount}</strong></div>`).join("");
+        el("torikoDeposit").disabled=state.torikoRoundFinished;
+        el("torikoPause").disabled=state.torikoRoundFinished;
+        if(state.torikoRoundFinished)return;
         const last=state.torikoLast;
-        el("torikoResult").textContent=last?`Poslední: ${last.name}`:"Poslední: nikdo";
+        el("torikoResult").className="";
+        el("torikoResult").textContent=last?`Poslední: ${last.type==="player"?torikoName():last.name}`:"Poslední: nikdo";
       }
       function torikoAddDeposit(name,amount,type) {
+        if(state.torikoRoundFinished||state.torikoPaused)return;
         state.torikoBank=(Number(state.torikoBank)||0)+amount;
         state.torikoTime=60;
         state.torikoLast={name,type};
         state.torikoLog=[{name,amount},...(state.torikoLog||[])].slice(0,8);
         torikoSaveAndRender();
+        chime();
       }
       function torikoPlayerDeposit() {
+        if(state.torikoPaused||state.torikoRoundFinished)return;
         const amount=Number(state.torikoBet)||77;
         if(state.coins<amount) {
           el("torikoResult").className="loss";
@@ -728,46 +737,71 @@
         updateHud();
         torikoAddDeposit(torikoName(),amount,"player");
         save();
-        beep(620);
+      }
+      function torikoWinFanfare() {
+        [523,659,784,1047].forEach((frequency,index)=>setTimeout(()=>beep(frequency),index*140));
       }
       function torikoFinishRound() {
+        if(state.torikoRoundFinished)return;
         const bank=Number(state.torikoBank)||0;
         const last=state.torikoLast;
+        state.torikoRoundFinished=true;
+        state.torikoPaused=false;
+        state.torikoBank=0;
+        state.torikoTime=0;
         if(last?.type==="player") {
           state.coins+=bank;
           el("torikoResult").className="win";
-          el("torikoResult").textContent=`VÝHRA BANKU +${bank} coinů`;
+          el("torikoResult").textContent=`VÝHRA BANKU +${bank}`;
           el("torikoFireworks").classList.remove("run");
           void el("torikoFireworks").offsetWidth;
           el("torikoFireworks").classList.add("run");
-          chime();
+          torikoWinFanfare();
         } else if(last?.type==="bot") {
           el("torikoResult").className="loss";
           el("torikoResult").textContent=`Bank bere ${last.name}`;
-          beep(180);
+          beep(220);
         } else {
           el("torikoResult").className="";
-          el("torikoResult").textContent="Nové kolo připraveno";
+          el("torikoResult").textContent="Kolo skončilo bez vítěze";
         }
+        if(torikoBotTimer)clearTimeout(torikoBotTimer);
+        torikoSaveAndRender();
+        updateHud();
+        setTimeout(torikoStartNewRound,5000);
+      }
+      function torikoStartNewRound() {
         state.torikoBank=0;
         state.torikoTime=60;
         state.torikoLast=null;
+        state.torikoLog=[];
+        state.torikoPaused=false;
+        state.torikoRoundElapsed=0;
+        state.torikoRoundFinished=false;
+        el("torikoPause").textContent="PAUZA";
+        el("torikoFireworks").classList.remove("run");
         torikoSaveAndRender();
-        updateHud();
+        torikoScheduleBot();
       }
       function torikoScheduleBot() {
         if(torikoBotTimer)clearTimeout(torikoBotTimer);
-        if(state.torikoPaused)return;
-        const delay=(4+Math.floor(Math.random()*9))*1000;
+        if(state.torikoPaused||state.torikoRoundFinished)return;
+        const delay=(8+Math.floor(Math.random()*13))*1000;
         torikoBotTimer=setTimeout(()=>{
-          if(state.torikoPaused)return;
-          const name=torikoBots[Math.floor(Math.random()*torikoBots.length)];
-          const amount=Math.random()<0.7?77:177;
-          torikoAddDeposit(name,amount,"bot");
+          if(state.torikoPaused||state.torikoRoundFinished)return;
+          const elapsed=Number(state.torikoRoundElapsed)||0;
+          const remaining=Number(state.torikoTime)||0;
+          const chance=remaining<5?.1:remaining<15?.25:elapsed<60?.8:elapsed<120?.5:.25;
+          if(Math.random()<chance) {
+            const name=torikoBots[Math.floor(Math.random()*torikoBots.length)];
+            const amount=Math.random()<0.7?77:177;
+            torikoAddDeposit(name,amount,"bot");
+          }
           torikoScheduleBot();
         },delay);
       }
       function torikoTogglePause() {
+        if(state.torikoRoundFinished)return;
         state.torikoPaused=!state.torikoPaused;
         el("torikoPause").textContent=state.torikoPaused?"HRÁT":"PAUZA";
         if(state.torikoPaused) {
@@ -780,10 +814,13 @@
       function torikoStartClock() {
         if(torikoTimerInterval)clearInterval(torikoTimerInterval);
         torikoTimerInterval=setInterval(()=>{
-          if(state.torikoPaused)return;
+          if(state.torikoPaused||state.torikoRoundFinished)return;
+          state.torikoRoundElapsed=(Number(state.torikoRoundElapsed)||0)+1;
           state.torikoTime=Math.max(0,(Number(state.torikoTime)||60)-1);
           torikoSaveAndRender();
+          if(state.torikoTime>0&&state.torikoTime<10)beep(360);
           if(state.torikoTime===0)torikoFinishRound();
+          else if(state.torikoRoundElapsed>=180)torikoFinishRound();
         },1000);
         torikoSaveAndRender();
       }
@@ -1212,7 +1249,8 @@
       $$("[data-toriko-bet]").forEach(button=>button.classList.toggle("selected",Number(button.dataset.torikoBet)===(Number(state.torikoBet)||77)));
       el("torikoPause").textContent=state.torikoPaused?"HRÁT":"PAUZA";
       torikoStartClock();
-      torikoScheduleBot();
+      if(state.torikoRoundFinished)setTimeout(torikoStartNewRound,5000);
+      else torikoScheduleBot();
     })();
   </script>
 </body>
