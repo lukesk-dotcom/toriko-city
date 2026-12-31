@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#05070a">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <title>TORIKO CITY G77</title>
   <style>
     :root {
@@ -23,6 +25,9 @@
     .backdrop-building { position:absolute;bottom:0;width:12%;border:1px solid rgba(123,102,255,.35);background:linear-gradient(180deg,rgba(24,22,58,.92),rgba(7,8,24,.98));box-shadow:0 0 26px rgba(181,52,255,.16); }
     .backdrop-building:after { content:"";position:absolute;inset:12px 5px 8px;background:repeating-linear-gradient(90deg,transparent 0 7px,rgba(255,66,182,.42) 8px 10px,transparent 11px 17px),repeating-linear-gradient(180deg,transparent 0 9px,rgba(61,205,255,.58) 10px 12px,transparent 13px 22px); }
     .backdrop-building.b1 { left:1%;height:42%;width:14%; }.backdrop-building.b2 { left:16%;height:58%;width:12%; }.backdrop-building.b3 { left:29%;height:35%;width:13%; }.backdrop-building.b4 { left:43%;height:72%;width:14%; }.backdrop-building.b5 { left:59%;height:48%;width:12%; }.backdrop-building.b6 { left:72%;height:63%;width:13%; }.backdrop-building.b7 { left:87%;height:40%;width:12%; }
+    .backdrop-building.b8 { left:8%;height:28%;width:9%; }.backdrop-building.b9 { left:24%;height:31%;width:10%; }.backdrop-building.b10 { left:53%;height:38%;width:10%; }.backdrop-building.b11 { left:68%;height:29%;width:9%; }.backdrop-building.b12 { left:82%;height:32%;width:8%; }
+    .backdrop-moon { position:absolute;top:9%;right:12%;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbd2,#d8d4ff 48%,#7773a9 70%);box-shadow:0 0 28px rgba(224,219,255,.62),0 0 72px rgba(168,129,255,.28); }
+    .backdrop-moon:after { content:"";position:absolute;width:12px;height:12px;border-radius:50%;left:14px;top:17px;background:rgba(112,105,158,.22);box-shadow:24px 12px 0 rgba(112,105,158,.16),8px 28px 0 rgba(112,105,158,.12); }
     .backdrop-particles { position:absolute;inset:0;background:radial-gradient(2px 2px at 14% 21%,#ff70ce 50%,transparent 100%),radial-gradient(2px 2px at 76% 18%,#62ddff 50%,transparent 100%),radial-gradient(2px 2px at 45% 37%,#c47cff 50%,transparent 100%),radial-gradient(2px 2px at 90% 44%,#ff70ce 50%,transparent 100%),radial-gradient(2px 2px at 24% 57%,#62ddff 50%,transparent 100%);animation:city-glow 4s ease-in-out infinite alternate; }
     @keyframes city-glow { to { opacity:.45; } }
     .backdrop-skyline:before { content:"";position:absolute;left:-8%;right:-8%;bottom:-4%;height:54%;background:
@@ -158,6 +163,8 @@
     .fireworks { position:absolute;inset:0;pointer-events:none;opacity:.7;background:radial-gradient(circle at 18% 35%,#ffe18a 0 2px,transparent 3px),radial-gradient(circle at 82% 28%,#ff70ce 0 2px,transparent 3px),radial-gradient(circle at 62% 70%,#62ddff 0 2px,transparent 3px);animation:fireworks-pulse 1.8s ease-in-out infinite alternate; }
     @keyframes fireworks-pulse { to { transform:scale(1.12);opacity:.35; } }
     .profile-card .profile-hero { position:relative;z-index:2;text-align:center;padding:8px 0 16px; }
+    .profile-card.team-blue { border-color:rgba(56,189,248,.72);box-shadow:0 18px 50px rgba(0,0,0,.3),0 0 42px rgba(56,189,248,.22); }
+    .profile-card.team-red { border-color:rgba(255,77,103,.72);box-shadow:0 18px 50px rgba(0,0,0,.3),0 0 42px rgba(255,77,103,.24); }
     .profile-avatar { width:118px;height:118px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;font-size:44px;font-weight:950;border:2px solid var(--blue);background:radial-gradient(circle,rgba(56,189,248,.24),rgba(8,9,20,.96) 68%);box-shadow:0 0 24px rgba(56,189,248,.55),0 0 64px rgba(56,189,248,.22); }
     .profile-avatar.red { border-color:var(--red);background:radial-gradient(circle,rgba(255,77,103,.24),rgba(8,9,20,.96) 68%);box-shadow:0 0 24px rgba(255,77,103,.55),0 0 64px rgba(255,77,103,.22); }
     .profile-nickname { margin:8px 0 4px;font-size:32px;line-height:1; }
@@ -175,6 +182,18 @@
     .dj-card { position:absolute;z-index:2;left:18px;right:18px;bottom:18px;padding:14px;border:1px solid rgba(255,255,255,.18);border-radius:18px;background:rgba(8,9,24,.86);backdrop-filter:blur(12px);text-align:center; }
     .dj-card h2 { margin:4px 0 10px;font-size:22px; }
     .explore-card { margin-top:12px;text-align:center;border:1px solid rgba(246,201,75,.38);background:linear-gradient(135deg,rgba(246,201,75,.12),rgba(150,71,255,.12)); }
+    .install-card { position:relative;margin:0 0 14px;padding:16px;border:1px solid rgba(56,189,248,.38);border-radius:22px;background:linear-gradient(145deg,rgba(56,189,248,.12),rgba(150,71,255,.12)),#0b0d19; }
+    .install-card h2 { margin:5px 0 7px;font-size:20px; }
+    .install-card p { margin:0;font-size:13px;line-height:1.55;color:var(--muted); }
+    .install-card .close { position:absolute;top:10px;right:10px;width:36px;height:36px;font-size:16px; }
+    .barak-card { margin-top:12px;text-align:center; }
+    .barak-card.blue { border-color:rgba(56,189,248,.45);box-shadow:0 0 28px rgba(56,189,248,.12); }
+    .barak-card.red { border-color:rgba(255,77,103,.45);box-shadow:0 0 28px rgba(255,77,103,.12); }
+    .barak-building { position:relative;width:190px;height:260px;margin:14px auto 16px;border:1px solid var(--line);border-radius:10px 10px 18px 18px;background:linear-gradient(180deg,#17152e,#090b18);display:flex;flex-direction:column-reverse;overflow:hidden;padding:8px;box-shadow:0 0 30px rgba(150,71,255,.18); }
+    .barak-floor { min-height:14px;margin:3px 0;border:1px solid rgba(255,255,255,.08);border-radius:4px;background:rgba(120,125,158,.12);position:relative; }
+    .barak-floor.active { background:linear-gradient(90deg,rgba(56,189,248,.8),rgba(246,201,75,.42));box-shadow:0 0 12px rgba(56,189,248,.42); }
+    .barak-floor.active:after { content:"";position:absolute;left:12%;right:12%;top:4px;height:3px;background:rgba(255,255,255,.72);box-shadow:32px 0 0 rgba(255,255,255,.72),64px 0 0 rgba(255,255,255,.72),96px 0 0 rgba(255,255,255,.72); }
+    .barak-card.red .barak-floor.active { background:linear-gradient(90deg,rgba(255,77,103,.82),rgba(246,201,75,.42));box-shadow:0 0 12px rgba(255,77,103,.42); }
     @media (max-width:520px) {
       .brand-mini { width:40px;height:40px }.hud-btn { min-width:34px;height:36px;font-size:11px }
       main { padding:10px }.hero { min-height:250px;padding:18px }.grid3 { gap:7px }.stat { padding:12px 5px }
@@ -184,9 +203,12 @@
 </head>
 <body>
   <div class="city-backdrop" aria-hidden="true">
+    <div class="backdrop-moon"></div>
     <div class="backdrop-skyline">
       <i class="backdrop-building b1"></i><i class="backdrop-building b2"></i><i class="backdrop-building b3"></i>
       <i class="backdrop-building b4"></i><i class="backdrop-building b5"></i><i class="backdrop-building b6"></i><i class="backdrop-building b7"></i>
+      <i class="backdrop-building b8"></i><i class="backdrop-building b9"></i><i class="backdrop-building b10"></i>
+      <i class="backdrop-building b11"></i><i class="backdrop-building b12"></i>
     </div>
     <div class="backdrop-particles"></div>
   </div>
@@ -208,6 +230,12 @@
 
     <main>
       <section class="screen active" id="screen-city">
+        <section class="install-card" id="installCard">
+          <button class="close" id="closeInstallCard" type="button" aria-label="Zavřít">×</button>
+          <span class="kicker">PŘIDEJ SI APPKU</span>
+          <h2>Přidej si TORIKO CITY na plochu</h2>
+          <p><strong>iPhone:</strong> Sdílet → Přidat na plochu.<br><strong>Android:</strong> Menu prohlížeče → Přidat na plochu.</p>
+        </section>
         <section class="new-year-banner" id="newYearBanner">
           <div class="fireworks" aria-hidden="true"></div>
           <span class="kicker">NOVOROČNÍ AKCE</span>
@@ -356,6 +384,13 @@
 
       <section class="screen" id="screen-profile">
         <div class="card profile-card section" id="profileSummary"></div>
+        <div class="card section barak-card" id="barakCard">
+          <span class="kicker">MŮJ BARAK</span>
+          <h2>Tvůj barák G77</h2>
+          <div class="barak-building" id="barakBuilding" aria-label="Barák"></div>
+          <p class="muted" id="barakLevelText">Patro 1/12</p>
+          <button class="primary full" id="upgradeBarakBtn" type="button">VYLEPŠIT BARAK ZA 777 COINŮ</button>
+        </div>
         <div class="card section">
           <h2>Profil hráče</h2>
           <div class="field"><label for="nickname">Přezdívka</label><input id="nickname" maxlength="24" autocomplete="nickname" placeholder="Tvoje jméno"></div>
@@ -446,7 +481,8 @@
         vote:null, blueScore:50, redScore:50, language:"Čeština", sound:true, currentZone:"Centrál",
         selectedWorld:"TECH DISTRICT", selectedCountry:null,
         founderTaken:0, nextFounder:1, arenaSide:"BLUE", arenaBet:7,
-        newYear2027Claimed:false, arenaWins:0, arenaLosses:0
+        newYear2027Claimed:false, arenaWins:0, arenaLosses:0,
+        barakLevel:1, installCardDismissed:false
       };
       const load = () => {
         try { return {...defaultState, ...JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}")}; }
@@ -620,12 +656,15 @@
       function renderProfile() {
         if(!state.profile) {
           el("profileSummary").innerHTML=`<span class="kicker">PROFIL G77</span><h2>Profil není vytvořený</h2><p class="muted">Vyplň přezdívku a vyber tým.</p><div class="badge">${100-state.founderTaken} volných Founder míst</div>`;
+          el("profileSummary").className="card profile-card section";
+          renderBarak();
           return;
         }
         const p=state.profile, id=generateId(p);
         ensureFounder();
         const g77Id=`G77-${id.suffix}-${id.letter}`;
         const escapedNickname=(p.nickname||"Hráč").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"})[char]);
+        el("profileSummary").className="card profile-card section "+(p.team==="RED"?"team-red":"team-blue");
         el("profileSummary").innerHTML=`
           <div class="profile-hero">
             <span class="kicker">PROFIL G77</span>
@@ -649,6 +688,39 @@
             <div class="stat"><strong>${state.arenaLosses||0}</strong><span>Prohry v areně</span></div>
           </div>`;
         el("shareG77Id").addEventListener("click",()=>shareG77Id(g77Id));
+        renderBarak();
+      }
+      function renderBarak() {
+        const level=Math.min(12,Math.max(1,Number(state.barakLevel)||1));
+        state.barakLevel=level;
+        const team=state.profile?.team==="RED"?"red":"blue";
+        el("barakCard").className="card section barak-card "+team;
+        el("barakBuilding").innerHTML=Array.from({length:12},(_,i)=>{
+          const floor=i+1;
+          return `<div class="barak-floor ${floor<=level?"active":""}" aria-label="Patro ${floor}"></div>`;
+        }).join("");
+        el("barakLevelText").textContent="Patro "+level+"/12";
+        el("upgradeBarakBtn").disabled=level>=12;
+        el("upgradeBarakBtn").textContent=level>=12?"BARAK JE MAX":"VYLEPŠIT BARAK ZA 777 COINŮ";
+      }
+      function upgradeBarak() {
+        if(state.barakLevel>=12) {
+          toast("Barak je MAX.");
+          return;
+        }
+        if(state.coins<777) {
+          toast("Nemas dost coinu.");
+          beep(220);
+          return;
+        }
+        state.coins-=777;
+        state.barakLevel++;
+        save();
+        updateHud();
+        renderProfile();
+        renderBarak();
+        chime();
+        toast("Barak vylepsen · patro "+state.barakLevel);
       }
       async function shareG77Id(g77Id) {
         const text=`Moje G77 ID: ${g77Id}`;
@@ -882,6 +954,13 @@
       });
       el("coreChargeBtn").addEventListener("click",chargeCore);
       el("sunsetPlayBtn").addEventListener("click",toggleSunset);
+      el("upgradeBarakBtn").addEventListener("click",upgradeBarak);
+      el("closeInstallCard").addEventListener("click",()=>{
+        state.installCardDismissed=true;
+        save();
+        el("installCard").style.display="none";
+      });
+      if(state.installCardDismissed)el("installCard").style.display="none";
       el("coreBackBtn").addEventListener("click",()=>el("arenaBack").click());
       el("sunsetBackBtn").addEventListener("click",()=>{
         if(sunsetAudio)el("sunsetPlayBtn").click();
@@ -942,7 +1021,7 @@
       });
 
       resetDaily();
-      updateHud();updateBonus();updateNewYearBonus();updateVotes();updateQuests();renderProfile();updateArena();save();
+      updateHud();updateBonus();updateNewYearBonus();updateVotes();updateQuests();renderProfile();renderBarak();updateArena();save();
     })();
   </script>
 </body>
