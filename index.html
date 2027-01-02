@@ -3548,6 +3548,7 @@ body {
 }
 
 .city-windows {
+  pointer-events: none;
   background-image:
     radial-gradient(circle, rgba(232, 121, 249, 0.85) 1px, transparent 1.6px),
     radial-gradient(circle, rgba(53, 224, 255, 0.8) 1px, transparent 1.6px),
@@ -3559,7 +3560,12 @@ body {
   opacity: 0.45;
 }
 
+[aria-hidden="true"] {
+  pointer-events: none;
+}
+
 .city-skyline {
+  pointer-events: none;
   background: linear-gradient(180deg, rgba(26, 8, 54, 0.55), rgba(5, 2, 14, 0.72));
   clip-path: polygon(
     0% 100%, 0% 62%, 6% 62%, 6% 40%, 11% 40%, 11% 58%, 16% 58%, 16% 26%,
@@ -3569,6 +3575,17 @@ body {
     80% 38%, 80% 24%, 84% 24%, 84% 38%, 89% 38%, 89% 60%, 94% 60%, 94% 46%,
     100% 46%, 100% 100%
   );
+}
+
+#root button[aria-label="Zavřít panel"] {
+  z-index: 10;
+}
+
+@media (max-width: 640px) {
+  #root button[aria-label="Zavřít panel"] {
+    min-width: 44px;
+    min-height: 44px;
+  }
 }
 
 /* Poloprůhledné tmavé karty – město prosvítá, text zůstává čitelný */
@@ -4494,11 +4511,11 @@ Error generating stack: `+i.message+`
 <style>
 #authBox input{color:#000 !important;font-size:16px}
 #authBox input::placeholder{color:#666 !important}
-#playersBox{position:fixed;top:14px;right:14px;z-index:9998;color:#f5f3ff;font-family:system-ui,sans-serif}
+#playersBox{position:fixed;right:14px;bottom:8px;z-index:9998;color:#f5f3ff;font-family:system-ui,sans-serif}
 .players-toggle{position:relative;display:grid;place-items:center;width:54px;height:54px;padding:0;border:1px solid rgba(103,232,249,.58);border-radius:50%;background:linear-gradient(145deg,rgba(24,18,52,.9),rgba(7,10,28,.94));color:#fff;box-shadow:0 0 18px rgba(103,232,249,.28),inset 0 0 14px rgba(167,139,250,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);cursor:pointer}
 .players-toggle-icon{font-size:25px;line-height:1}
 .players-count{position:absolute;right:-3px;bottom:-3px;display:grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border:1px solid rgba(103,232,249,.7);border-radius:999px;background:#17112f;color:#a5f3fc;font-size:11px;font-weight:800}
-.players-panel{position:absolute;top:calc(100% + 12px);right:0;display:flex;flex-direction:column;gap:10px;width:min(300px,calc(100vw - 28px));max-height:min(65vh,500px);padding:15px;border:1px solid rgba(167,139,250,.55);border-radius:20px;background:linear-gradient(145deg,rgba(12,10,30,.94),rgba(7,13,31,.94));box-shadow:0 16px 44px rgba(0,0,0,.5),0 0 22px rgba(103,232,249,.16);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.players-panel{position:absolute;right:0;bottom:calc(100% + 12px);display:flex;flex-direction:column;gap:10px;width:min(300px,calc(100vw - 28px));max-height:min(65vh,500px);padding:15px;border:1px solid rgba(167,139,250,.55);border-radius:20px;background:linear-gradient(145deg,rgba(12,10,30,.94),rgba(7,13,31,.94));box-shadow:0 16px 44px rgba(0,0,0,.5),0 0 22px rgba(103,232,249,.16);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 .players-panel[hidden]{display:none}
 .players-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:9px;border-bottom:1px solid rgba(167,139,250,.28);font-size:15px}
 .players-close{width:30px;height:30px;border:1px solid rgba(167,139,250,.35);border-radius:50%;background:rgba(167,139,250,.12);color:#e9d5ff;font-size:20px;line-height:1;cursor:pointer}
@@ -4508,6 +4525,29 @@ Error generating stack: `+i.message+`
 .players-follow-button{font-size:12px;cursor:pointer}
 #playersMsg{margin:0;color:#fda4af;font-size:12px}
 .players-logout{width:100%;padding:10px;border:1px solid rgba(103,232,249,.3);border-radius:12px;background:rgba(103,232,249,.1);color:#cffafe;font-weight:700;cursor:pointer}
+@media (max-width:640px) {
+  #playersBox{bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+  #root button[aria-label="Toriko City G77 – domů do Města"],
+  #root button[aria-label^="Jazyk:"],
+  #root button[aria-label^="Zobrazení "],
+  #root button[aria-label="G77 menu"],
+  #root button[aria-label="Batoh"],
+  #root button[aria-label="Hudba – reggae sety"],
+  #root button[aria-label="Čet"],
+  #root button[aria-label^="Jsi online."],
+  #root button[aria-label^="Kopírovat ID"],
+  #root button[aria-label="Přehrát Toriko Reggae"],
+  #root button[aria-label="Další skladba"],
+  #root button[aria-label="Jít zalít zahrádku"],
+  #root button[aria-label="Zavřít panel"],
+  #root button.neon-btn,
+  #root button:not([aria-label]),
+  #root button[aria-label=""],
+  .players-close,
+  .players-follow-button,
+  .players-logout{min-width:44px;min-height:44px}
+  #authBox a{display:inline-flex;align-items:center;min-height:44px;padding:8px}
+}
 </style>
 <div id="authBox" style="position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;display:flex;align-items:center;justify-content:center;font-family:sans-serif">
   <div style="background:#111;color:#fff;padding:24px;border-radius:16px;width:88%;max-width:340px">
@@ -4541,24 +4581,30 @@ Error generating stack: `+i.message+`
     </div>
     <div id="playersList"></div>
     <p id="playersMsg" role="status"></p>
-    <button class="players-logout" type="button" onclick="firebase.auth().signOut()">Odhlásit se</button>
+    <button class="players-logout" type="button" onclick="logout()">Odhlásit se</button>
   </div>
 </div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
-firebase.initializeApp({
-  apiKey: "AIzaSyDjsMetaivddPhWA6Hq48Ms5AsUARjatz8",
-  authDomain: "project-8508136180621285540.firebaseapp.com",
-  databaseURL: "https://project-8508136180621285540-default-rtdb.europe-west1.firebasedatabase.app",
-  projectId: "project-8508136180621285540",
-  storageBucket: "project-8508136180621285540.firebasestorage.app",
-  messagingSenderId: "454470595693",
-  appId: "1:454470595693:web:58ce212ccf299b7ad63b64"
-});
-const auth = firebase.auth();
-const db = firebase.database();
+const firebaseAvailable = typeof firebase !== 'undefined'
+  && typeof firebase.initializeApp === 'function'
+  && typeof firebase.auth === 'function'
+  && typeof firebase.database === 'function';
+if (firebaseAvailable) {
+  firebase.initializeApp({
+    apiKey: "AIzaSyDjsMetaivddPhWA6Hq48Ms5AsUARjatz8",
+    authDomain: "project-8508136180621285540.firebaseapp.com",
+    databaseURL: "https://project-8508136180621285540-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "project-8508136180621285540",
+    storageBucket: "project-8508136180621285540.firebasestorage.app",
+    messagingSenderId: "454470595693",
+    appId: "1:454470595693:web:58ce212ccf299b7ad63b64"
+  });
+}
+const auth = firebaseAvailable ? firebase.auth() : null;
+const db = firebaseAvailable ? firebase.database() : null;
 const authElement = id => document.getElementById(id);
 let me = null;
 let allUsers = {};
@@ -4588,6 +4634,7 @@ async function register() {
   const password = authElement('regPass').value;
   if (!name) return msg('Napiš jméno ve hře');
   if (password.length < 6) return msg('Heslo musí mít alespoň 6 znaků');
+  if (!auth) return msg('Firebase se nepodařilo načíst. Zkontroluj připojení a obnov stránku.');
 
   try {
     localStorage.setItem('toriko_name', name);
@@ -4601,6 +4648,7 @@ async function register() {
 }
 
 async function login() {
+  if (!auth) return msg('Firebase se nepodařilo načíst. Zkontroluj připojení a obnov stránku.');
   try {
     const credential = await auth.signInWithEmailAndPassword(
       authElement('logEmail').value.trim(),
@@ -4617,6 +4665,7 @@ async function login() {
 async function forgot() {
   const email = authElement('logEmail').value.trim();
   if (!email) return msg('Nejdřív napiš svůj e-mail nahoře');
+  if (!auth) return msg('Firebase se nepodařilo načíst. Zkontroluj připojení a obnov stránku.');
   try {
     await auth.sendPasswordResetEmail(email);
     msg('Poslali jsme ti e-mail na změnu hesla');
@@ -4632,7 +4681,7 @@ function stopPlayerListeners() {
   followsRef = null;
 }
 
-auth.onAuthStateChanged(user => {
+if (auth) auth.onAuthStateChanged(user => {
   const previousUid = me && me.uid;
   me = user;
   if (previousUid !== (user && user.uid)) stopPlayerListeners();
@@ -4676,6 +4725,20 @@ auth.onAuthStateChanged(user => {
     });
   }
 });
+else {
+  authElement('authBox').style.display = 'flex';
+  authElement('playersBox').style.display = 'none';
+  msg('Firebase se nepodařilo načíst. Zkontroluj připojení a obnov stránku.');
+}
+
+async function logout() {
+  if (!auth) return msg('Firebase se nepodařilo načíst. Zkontroluj připojení a obnov stránku.');
+  try {
+    await auth.signOut();
+  } catch (error) {
+    authElement('playersMsg').textContent = 'Nepodařilo se odhlásit: ' + error.message;
+  }
+}
 
 async function toggleFollow(uid) {
   if (!me || uid === me.uid) return;
