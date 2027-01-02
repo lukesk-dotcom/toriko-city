@@ -4494,6 +4494,20 @@ Error generating stack: `+i.message+`
 <style>
 #authBox input{color:#000 !important;font-size:16px}
 #authBox input::placeholder{color:#666 !important}
+#playersBox{position:fixed;top:14px;right:14px;z-index:9998;color:#f5f3ff;font-family:system-ui,sans-serif}
+.players-toggle{position:relative;display:grid;place-items:center;width:54px;height:54px;padding:0;border:1px solid rgba(103,232,249,.58);border-radius:50%;background:linear-gradient(145deg,rgba(24,18,52,.9),rgba(7,10,28,.94));color:#fff;box-shadow:0 0 18px rgba(103,232,249,.28),inset 0 0 14px rgba(167,139,250,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);cursor:pointer}
+.players-toggle-icon{font-size:25px;line-height:1}
+.players-count{position:absolute;right:-3px;bottom:-3px;display:grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border:1px solid rgba(103,232,249,.7);border-radius:999px;background:#17112f;color:#a5f3fc;font-size:11px;font-weight:800}
+.players-panel{position:absolute;top:calc(100% + 12px);right:0;display:flex;flex-direction:column;gap:10px;width:min(300px,calc(100vw - 28px));max-height:min(65vh,500px);padding:15px;border:1px solid rgba(167,139,250,.55);border-radius:20px;background:linear-gradient(145deg,rgba(12,10,30,.94),rgba(7,13,31,.94));box-shadow:0 16px 44px rgba(0,0,0,.5),0 0 22px rgba(103,232,249,.16);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.players-panel[hidden]{display:none}
+.players-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:9px;border-bottom:1px solid rgba(167,139,250,.28);font-size:15px}
+.players-close{width:30px;height:30px;border:1px solid rgba(167,139,250,.35);border-radius:50%;background:rgba(167,139,250,.12);color:#e9d5ff;font-size:20px;line-height:1;cursor:pointer}
+#playersList{min-height:0;overflow:auto;overscroll-behavior:contain}
+.players-row{margin:0;padding:10px 2px;border-bottom:1px solid rgba(148,163,184,.12);font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.players-self-name{color:#a5f3fc}
+.players-follow-button{font-size:12px;cursor:pointer}
+#playersMsg{margin:0;color:#fda4af;font-size:12px}
+.players-logout{width:100%;padding:10px;border:1px solid rgba(103,232,249,.3);border-radius:12px;background:rgba(103,232,249,.1);color:#cffafe;font-weight:700;cursor:pointer}
 </style>
 <div id="authBox" style="position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;display:flex;align-items:center;justify-content:center;font-family:sans-serif">
   <div style="background:#111;color:#fff;padding:24px;border-radius:16px;width:88%;max-width:340px">
@@ -4515,11 +4529,20 @@ Error generating stack: `+i.message+`
     <p id="authMsg" style="color:#ff8a80;text-align:center" role="status"></p>
   </div>
 </div>
-<div id="playersBox" style="display:none;position:fixed;top:10px;right:10px;z-index:9998;background:rgba(0,0,0,.8);color:#fff;padding:12px;border-radius:12px;font-family:sans-serif;max-height:70vh;overflow:auto;width:220px">
-  <b>Lidi v Toriko City</b>
-  <div id="playersList"></div>
-  <p id="playersMsg" role="status"></p>
-  <button onclick="firebase.auth().signOut()" style="margin-top:10px;width:100%;padding:8px;border:0;border-radius:8px">Odhlásit se</button>
+<div id="playersBox" style="display:none">
+  <button id="playersToggle" class="players-toggle" type="button" aria-label="Otevřít seznam hráčů" aria-expanded="false" aria-controls="playersPanel" onclick="togglePlayersPanel()">
+    <span class="players-toggle-icon" aria-hidden="true">👥</span>
+    <span id="onlineCount" class="players-count" aria-live="polite">0</span>
+  </button>
+  <div id="playersPanel" class="players-panel" hidden>
+    <div class="players-header">
+      <b>Lidi v Toriko City</b>
+      <button class="players-close" type="button" aria-label="Zavřít seznam hráčů" onclick="togglePlayersPanel(false)">×</button>
+    </div>
+    <div id="playersList"></div>
+    <p id="playersMsg" role="status"></p>
+    <button class="players-logout" type="button" onclick="firebase.auth().signOut()">Odhlásit se</button>
+  </div>
 </div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -4666,18 +4689,29 @@ async function toggleFollow(uid) {
   }
 }
 
+function togglePlayersPanel(open) {
+  const panel = authElement('playersPanel');
+  const shouldOpen = typeof open === 'boolean' ? open : panel.hidden;
+  panel.hidden = !shouldOpen;
+  authElement('playersToggle').setAttribute('aria-expanded', String(shouldOpen));
+}
+
 function renderPlayers() {
   if (!me) return;
+  authElement('onlineCount').textContent = String(
+    Object.values(allUsers).filter(user => user && typeof user === 'object' && user.online).length
+  );
   const playersList = authElement('playersList');
   playersList.replaceChildren();
   Object.entries(allUsers).forEach(([uid, user]) => {
     if (!user || typeof user !== 'object') return;
     const row = document.createElement('div');
-    row.style.margin = '8px 0';
+    row.className = 'players-row';
     const dot = document.createTextNode(user.online ? '🟢 ' : '⚪ ');
     const name = typeof user.name === 'string' ? user.name : 'Hráč';
     if (uid === me.uid) {
       const label = document.createElement('b');
+      label.className = 'players-self-name';
       label.textContent = name + ' (ty)';
       row.append(dot, label);
     } else {
@@ -4686,6 +4720,7 @@ function renderPlayers() {
       const mutual = iFollow && followsMe;
       const playerName = document.createTextNode(name);
       const followButton = document.createElement('button');
+      followButton.className = 'players-follow-button';
       followButton.textContent = mutual ? '✓ Vzájemný follow' : iFollow ? 'Sleduješ' : '+ Sledovat';
       followButton.style.cssText = 'margin-top:4px;padding:6px 10px;border:0;border-radius:8px;color:#fff';
       followButton.style.background = mutual ? '#00c853' : iFollow ? '#555' : '#2196f3';
