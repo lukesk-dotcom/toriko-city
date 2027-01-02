@@ -4490,84 +4490,207 @@ Error generating stack: `+i.message+`
   
   <script type="application/json" data-clippy-inline-media-manifest="1">{"version":1,"slots":[]}</script>
 
-<!-- TORIKO CITY G77: REGISTRACNI OKNO, vloz pred </body> -->
-<style>
-#tc77Login{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto;box-sizing:border-box;background:radial-gradient(circle at 20% 10%,rgba(217,70,239,.35),transparent 35%),radial-gradient(circle at 85% 90%,rgba(34,211,238,.30),transparent 38%),linear-gradient(160deg,#07031d,#16083f 55%,#07031d);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#fff}
-.tc77-card{width:100%;max-width:440px;box-sizing:border-box;text-align:center;background:rgba(18,7,53,.94);border:1px solid #22d3ee;border-radius:24px;padding:22px;box-shadow:0 0 24px rgba(34,211,238,.45),0 0 46px rgba(217,70,239,.35)}
-.tc77-card h1{margin:0 0 4px;font-size:32px;letter-spacing:1px}.tc77-card h1 span{color:#22d3ee;text-shadow:0 0 14px #22d3ee}
-.tc77-card input,.tc77-card select,.tc77-card button{box-sizing:border-box;padding:12px 16px;border-radius:999px;border:1px solid #22d3ee;background:#120735;color:#fff;margin:5px;font-size:16px}
-.tc77-card input,.tc77-card select{width:92%}.tc77-card button{background:linear-gradient(90deg,#7c3aed,#db2777);border-color:#e879f9;font-weight:700;cursor:pointer}
-.tc77-rules{text-align:left;width:92%;margin:8px auto;font-size:14px;line-height:1.55}
-#tc77Logout{position:fixed;right:12px;bottom:92px;z-index:99998;display:none;padding:9px 13px;border-radius:999px;border:1px solid #22d3ee;background:rgba(18,7,53,.92);color:#fff;font-weight:700;box-shadow:0 0 16px rgba(34,211,238,.55);cursor:pointer}
-</style>
-<div id="tc77Login"><div class="tc77-card">
-<h1>TORIKO CITY <span>G77</span></h1><p>🌐 torikocityg77.online</p>
-<div id="tc77Step1">
-<input id="tc77Nick" placeholder="👤 Přezdívka"><br>
-<input id="tc77Email" type="email" placeholder="📧 Registrační email"><br>
-<input id="tc77Phone" type="tel" placeholder="📱 Telefon +420..."><br>
-<input id="tc77Pass" type="password" placeholder="🔒 Heslo" oninput="tc77CheckPass()"><br>
-<div class="tc77-rules">
-<div id="tc77RLower">⬜ 1 malé písmeno</div><div id="tc77RUpper">⬜ 1 velké písmeno</div>
-<div id="tc77RNum">⬜ 1 číslo</div><div id="tc77RSpec">⬜ 1 speciální znak !@#$%</div><div id="tc77RLen">⬜ aspoň 8 znaků</div></div>
-<select id="tc77Color"><option>🔴 RED</option><option>🔵 BLUE</option><option>🟣 PURPLE</option><option>🟡 YELLOW</option><option>🟢 GREEN</option><option>🟤 BROWN</option></select><br>
-<button onclick="tc77Register()" style="font-size:17px;padding:14px 24px">📧 Registrovat a poslat kód</button><br>
-<button onclick="tc77LoginUser()">🔒 Už mám účet, přihlásit</button>
+<!-- Firebase authentication and online players -->
+<div id="authBox" style="position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;display:flex;align-items:center;justify-content:center;font-family:sans-serif">
+  <div style="background:#111;color:#fff;padding:24px;border-radius:16px;width:88%;max-width:340px">
+    <h2 style="text-align:center;margin:0 0 16px">TORIKO CITY</h2>
+    <div id="regForm">
+      <input id="regName" placeholder="Jméno ve hře" style="width:100%;padding:12px;margin:6px 0;border-radius:8px;border:0;box-sizing:border-box">
+      <input id="regEmail" type="email" placeholder="E-mail" style="width:100%;padding:12px;margin:6px 0;border-radius:8px;border:0;box-sizing:border-box">
+      <input id="regPass" type="password" placeholder="Heslo (min. 6 znaků)" style="width:100%;padding:12px;margin:6px 0;border-radius:8px;border:0;box-sizing:border-box">
+      <button onclick="register()" style="width:100%;padding:13px;margin-top:10px;border:0;border-radius:8px;background:#00c853;color:#fff;font-weight:bold">Zaregistrovat se</button>
+      <p style="text-align:center"><a href="#" onclick="showLogin();return false" style="color:#4fc3f7">Už mám účet</a></p>
+    </div>
+    <div id="loginForm" style="display:none">
+      <input id="logEmail" type="email" placeholder="E-mail" style="width:100%;padding:12px;margin:6px 0;border-radius:8px;border:0;box-sizing:border-box">
+      <input id="logPass" type="password" placeholder="Heslo" style="width:100%;padding:12px;margin:6px 0;border-radius:8px;border:0;box-sizing:border-box">
+      <button onclick="login()" style="width:100%;padding:13px;margin-top:10px;border:0;border-radius:8px;background:#00c853;color:#fff;font-weight:bold">Přihlásit se</button>
+      <p style="text-align:center;margin:12px 0 4px"><a href="#" onclick="forgot();return false" style="color:#ffb300">Zapomenuté heslo?</a></p>
+      <p style="text-align:center"><a href="#" onclick="showReg();return false" style="color:#4fc3f7">Ještě nemám účet</a></p>
+    </div>
+    <p id="authMsg" style="color:#ff8a80;text-align:center" role="status"></p>
+  </div>
 </div>
-<div id="tc77Step2" style="display:none">
-<p>📧 Kód jsme poslali na<br><b id="tc77SentTo"></b></p><p><small>Podívej se i do spamu.</small></p>
-<input id="tc77Code" inputmode="numeric" placeholder="🔢 Kód z emailu" style="font-size:22px;text-align:center;letter-spacing:4px"><br>
-<button onclick="tc77Verify()" style="font-size:17px;padding:14px 24px">✅ Ověřit a vstoupit</button><br>
-<button onclick="tc77Resend()">Poslat kód znovu</button>
-<button onclick="tc77Back()">Zpět</button>
+<div id="playersBox" style="display:none;position:fixed;top:10px;right:10px;z-index:9998;background:rgba(0,0,0,.8);color:#fff;padding:12px;border-radius:12px;font-family:sans-serif;max-height:70vh;overflow:auto;width:220px">
+  <b>Lidi v Toriko City</b>
+  <div id="playersList"></div>
+  <p id="playersMsg" role="status"></p>
+  <button onclick="firebase.auth().signOut()" style="margin-top:10px;width:100%;padding:8px;border:0;border-radius:8px">Odhlásit se</button>
 </div>
-<p id="tc77Conn" style="font-size:13px;opacity:.85">Připojení k Supabase: ❌ nejede</p>
-<p><small>Heslo se do souboru neukládá.</small></p>
-</div></div>
-<button id="tc77Logout" onclick="tc77Logout()">🚪 Odhlásit</button>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
-const TC77_SUPABASE_URL='https://npkithkseolqbtarmwid.supabase.co';
-const TC77_SUPABASE_KEY='sb_publishable_8cE2P8T_W5uLyFBf7wsAjg_5GlrDpbI';
-const tc77$=id=>document.getElementById(id);
-function tc77PassOk(p){return /[a-z]/.test(p)&&/[A-Z]/.test(p)&&/[0-9]/.test(p)&&/[^A-Za-z0-9]/.test(p)&&p.length>=8}
-function tc77CheckPass(){let p=tc77$('tc77Pass').value;let set=(id,ok,t)=>{let e=tc77$(id);e.textContent=(ok?'✅ ':'⬜ ')+t;e.style.color=ok?'#4ade80':'#fff'};
-set('tc77RLower',/[a-z]/.test(p),'1 malé písmeno');set('tc77RUpper',/[A-Z]/.test(p),'1 velké písmeno');set('tc77RNum',/[0-9]/.test(p),'1 číslo');set('tc77RSpec',/[^A-Za-z0-9]/.test(p),'1 speciální znak !@#$%');set('tc77RLen',p.length>=8,'aspoň 8 znaků')}
-async function tc77Api(path,body){let r;try{r=await fetch(TC77_SUPABASE_URL+path,{method:'POST',headers:{apikey:TC77_SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)})}catch(err){throw new Error('Nepodařilo se připojit k Supabase. ('+err.message+')')}
-let t=await r.text();let d={};try{d=JSON.parse(t)}catch(e){}if(!r.ok)throw new Error((d.msg||d.message||d.error_description||d.error||t||('Chyba '+r.status)).toString().slice(0,220));return d}
-function tc77Valid(needNick){if(needNick&&!tc77$('tc77Nick').value.trim()){alert('Napiš přezdívku');return false}
-let e=tc77$('tc77Email').value.trim();if(!e||!e.includes('@')){alert('Napiš platný email');return false}
-if(!tc77PassOk(tc77$('tc77Pass').value)){alert('Heslo musí mít 1 malé, 1 velké písmeno, 1 číslo, 1 speciální znak a aspoň 8 znaků');return false}return true}
-async function tc77Register(){if(!tc77Valid(true))return;try{
-await tc77Api('/auth/v1/signup',{email:tc77$('tc77Email').value.trim(),password:tc77$('tc77Pass').value,data:{nick:tc77$('tc77Nick').value.trim(),phone:tc77$('tc77Phone').value.trim(),color:tc77$('tc77Color').value}});
-tc77$('tc77SentTo').textContent=tc77$('tc77Email').value.trim();tc77$('tc77Step1').style.display='none';tc77$('tc77Step2').style.display='block'}catch(err){alert(err.message)}}
-async function tc77Resend(){try{await tc77Api('/auth/v1/resend',{type:'signup',email:tc77$('tc77Email').value.trim()});alert('Kód jsme poslali znovu')}catch(err){alert(err.message)}}
-function tc77Back(){tc77$('tc77Step2').style.display='none';tc77$('tc77Step1').style.display='block'}
-async function tc77Verify(){let c=tc77$('tc77Code').value.trim();if(!c)return alert('Napiš kód z emailu');try{let d;
-try{d=await tc77Api('/auth/v1/verify',{email:tc77$('tc77Email').value.trim(),token:c,type:'signup'})}
-catch(e1){d=await tc77Api('/auth/v1/verify',{email:tc77$('tc77Email').value.trim(),token:c,type:'email'})}
-tc77Enter(d)}catch(err){alert('Kód není správný nebo už neplatí. '+err.message)}}
-async function tc77LoginUser(){if(!tc77Valid(false))return;try{
-let d=await tc77Api('/auth/v1/token?grant_type=password',{email:tc77$('tc77Email').value.trim(),password:tc77$('tc77Pass').value});
-let m=(d.user&&d.user.user_metadata)||{};if(!tc77$('tc77Nick').value.trim()&&m.nick)tc77$('tc77Nick').value=m.nick;
-if(!tc77$('tc77Phone').value.trim()&&m.phone)tc77$('tc77Phone').value=m.phone;tc77Enter(d)}catch(err){alert(err.message)}}
-function tc77Enter(d){let n=tc77$('tc77Nick').value.trim()||localStorage.getItem('tc77_nick')||'Toriko';
-localStorage.setItem('tc77_nick',n);localStorage.setItem('tc77_email',tc77$('tc77Email').value.trim());
-localStorage.setItem('tc77_phone',tc77$('tc77Phone').value.trim());localStorage.setItem('tc77_color',tc77$('tc77Color').value);
-localStorage.setItem('tc77_token',(d&&d.access_token)||'');
-localStorage.setItem('nick',n);localStorage.setItem('email',tc77$('tc77Email').value.trim());
-localStorage.setItem('phone',tc77$('tc77Phone').value.trim());localStorage.setItem('color',tc77$('tc77Color').value);
-localStorage.setItem('token',(d&&d.access_token)||'');
-tc77$('tc77Login').style.display='none';tc77$('tc77Logout').style.display='block';alert('Vítej '+n+' 🟢 ONLINE')}
-function tc77Logout(){['tc77_nick','tc77_email','tc77_phone','tc77_color','tc77_token','nick','email','phone','color','token'].forEach(k=>localStorage.removeItem(k));
-tc77$('tc77Pass').value='';tc77$('tc77Code').value='';tc77Back();
-tc77$('tc77Logout').style.display='none';tc77$('tc77Login').style.display='flex'}
-(function tc77Init(){
-if((localStorage.getItem('tc77_token')||localStorage.getItem('token'))&&(localStorage.getItem('tc77_nick')||localStorage.getItem('nick'))){
-tc77$('tc77Login').style.display='none';tc77$('tc77Logout').style.display='block'}
-fetch(TC77_SUPABASE_URL+'/auth/v1/health',{headers:{apikey:TC77_SUPABASE_KEY}})
-.then(r=>tc77$('tc77Conn').textContent='Připojení k Supabase: '+(r.ok?'✅ jede':'⚠️ odpověď '+r.status))
-.catch(()=>tc77$('tc77Conn').textContent='Připojení k Supabase: ❌ nejede')})();
+firebase.initializeApp({
+  apiKey: "AIzaSyDjsMetaivddPhWA6Hq48Ms5AsUARjatz8",
+  authDomain: "project-8508136180621285540.firebaseapp.com",
+  databaseURL: "https://project-8508136180621285540-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "project-8508136180621285540",
+  storageBucket: "project-8508136180621285540.firebasestorage.app",
+  messagingSenderId: "454470595693",
+  appId: "1:454470595693:web:58ce212ccf299b7ad63b64"
+});
+const auth = firebase.auth();
+const db = firebase.database();
+const authElement = id => document.getElementById(id);
+let me = null;
+let allUsers = {};
+let allFollows = {};
+let usersRef = null;
+let followsRef = null;
+
+function msg(text) {
+  authElement('authMsg').textContent = text;
+}
+
+function showLogin() {
+  authElement('regForm').style.display = 'none';
+  authElement('loginForm').style.display = 'block';
+}
+
+function showReg() {
+  authElement('loginForm').style.display = 'none';
+  authElement('regForm').style.display = 'block';
+}
+
+if (localStorage.getItem('toriko_hasAccount')) showLogin();
+
+async function register() {
+  const name = authElement('regName').value.trim();
+  const email = authElement('regEmail').value.trim();
+  const password = authElement('regPass').value;
+  if (!name) return msg('Napiš jméno ve hře');
+  if (password.length < 6) return msg('Heslo musí mít alespoň 6 znaků');
+
+  try {
+    localStorage.setItem('toriko_name', name);
+    const credential = await auth.createUserWithEmailAndPassword(email, password);
+    await credential.user.updateProfile({ displayName: name });
+    localStorage.setItem('toriko_hasAccount', '1');
+    localStorage.setItem('nick', name);
+  } catch (error) {
+    msg(error.message);
+  }
+}
+
+async function login() {
+  try {
+    const credential = await auth.signInWithEmailAndPassword(
+      authElement('logEmail').value.trim(),
+      authElement('logPass').value
+    );
+    localStorage.setItem('toriko_hasAccount', '1');
+    const name = credential.user.displayName || localStorage.getItem('toriko_name');
+    if (name) localStorage.setItem('nick', name);
+  } catch (error) {
+    msg('Špatný e-mail nebo heslo');
+  }
+}
+
+async function forgot() {
+  const email = authElement('logEmail').value.trim();
+  if (!email) return msg('Nejdřív napiš svůj e-mail nahoře');
+  try {
+    await auth.sendPasswordResetEmail(email);
+    msg('Poslali jsme ti e-mail na změnu hesla');
+  } catch (error) {
+    msg('Ten e-mail u nás není registrovaný');
+  }
+}
+
+function stopPlayerListeners() {
+  if (usersRef) usersRef.off();
+  if (followsRef) followsRef.off();
+  usersRef = null;
+  followsRef = null;
+}
+
+auth.onAuthStateChanged(user => {
+  const previousUid = me && me.uid;
+  me = user;
+  if (previousUid !== (user && user.uid)) stopPlayerListeners();
+
+  if (!user) {
+    authElement('authBox').style.display = 'flex';
+    authElement('playersBox').style.display = 'none';
+    if (localStorage.getItem('toriko_hasAccount')) showLogin();
+    return;
+  }
+
+  authElement('authBox').style.display = 'none';
+  authElement('playersBox').style.display = 'block';
+  const name = user.displayName || localStorage.getItem('toriko_name') || 'Hráč';
+  localStorage.setItem('toriko_name', name);
+  localStorage.setItem('nick', name);
+  const ref = db.ref('users/' + user.uid);
+  ref.update({ name, online: true, lastSeen: Date.now() }).catch(error => {
+    authElement('playersMsg').textContent = 'Nepodařilo se uložit stav hráče: ' + error.message;
+  });
+  ref.child('online').onDisconnect().set(false).catch(error => {
+    authElement('playersMsg').textContent = 'Nepodařilo se nastavit stav online: ' + error.message;
+  });
+
+  if (!usersRef) {
+    usersRef = db.ref('users');
+    usersRef.on('value', snapshot => {
+      allUsers = snapshot.val() || {};
+      renderPlayers();
+    }, error => {
+      authElement('playersMsg').textContent = 'Nepodařilo se načíst hráče: ' + error.message;
+    });
+  }
+  if (!followsRef) {
+    followsRef = db.ref('follows');
+    followsRef.on('value', snapshot => {
+      allFollows = snapshot.val() || {};
+      renderPlayers();
+    }, error => {
+      authElement('playersMsg').textContent = 'Nepodařilo se načíst sledování: ' + error.message;
+    });
+  }
+});
+
+async function toggleFollow(uid) {
+  if (!me || uid === me.uid) return;
+  const followRef = db.ref('follows/' + me.uid + '/' + uid);
+  try {
+    if (allFollows[me.uid] && allFollows[me.uid][uid]) await followRef.remove();
+    else await followRef.set(true);
+    authElement('playersMsg').textContent = '';
+  } catch (error) {
+    authElement('playersMsg').textContent = 'Nepodařilo se změnit sledování: ' + error.message;
+  }
+}
+
+function renderPlayers() {
+  if (!me) return;
+  const playersList = authElement('playersList');
+  playersList.replaceChildren();
+  Object.entries(allUsers).forEach(([uid, user]) => {
+    if (!user || typeof user !== 'object') return;
+    const row = document.createElement('div');
+    row.style.margin = '8px 0';
+    const dot = document.createTextNode(user.online ? '🟢 ' : '⚪ ');
+    const name = typeof user.name === 'string' ? user.name : 'Hráč';
+    if (uid === me.uid) {
+      const label = document.createElement('b');
+      label.textContent = name + ' (ty)';
+      row.append(dot, label);
+    } else {
+      const iFollow = !!(allFollows[me.uid] && allFollows[me.uid][uid]);
+      const followsMe = !!(allFollows[uid] && allFollows[uid][me.uid]);
+      const mutual = iFollow && followsMe;
+      const playerName = document.createTextNode(name);
+      const followButton = document.createElement('button');
+      followButton.textContent = mutual ? '✓ Vzájemný follow' : iFollow ? 'Sleduješ' : '+ Sledovat';
+      followButton.style.cssText = 'margin-top:4px;padding:6px 10px;border:0;border-radius:8px;color:#fff';
+      followButton.style.background = mutual ? '#00c853' : iFollow ? '#555' : '#2196f3';
+      followButton.addEventListener('click', () => toggleFollow(uid));
+      row.append(dot, playerName, document.createElement('br'), followButton);
+    }
+    playersList.append(row);
+  });
+}
 </script>
-<!-- KONEC REGISTRACNIHO OKNA -->
 
 <script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
