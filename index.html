@@ -4611,7 +4611,7 @@ const auth = firebaseAvailable ? firebase.auth() : null;
 const db = firebaseAvailable ? firebase.database() : null;
 const authElement = id => document.getElementById(id);
 if (localStorage.getItem('toriko_user')) {
-  authElement('authBox').style.display = 'none';
+  document.getElementById('authBox').style.display = 'none';
 }
 let me = null;
 let allUsers = {};
