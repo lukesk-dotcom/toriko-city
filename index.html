@@ -4649,7 +4649,7 @@ async function register() {
     await credential.user.updateProfile({ displayName: name });
     localStorage.setItem('toriko_hasAccount', '1');
     localStorage.setItem('nick', name);
-    localStorage.setItem('toriko_user', credential.user.uid);
+    localStorage.setItem('toriko_user', JSON.stringify(credential.user));
   } catch (error) {
     msg(error.message);
   }
@@ -4663,7 +4663,7 @@ async function login() {
       authElement('logPass').value
     );
     localStorage.setItem('toriko_hasAccount', '1');
-    localStorage.setItem('toriko_user', credential.user.uid);
+    localStorage.setItem('toriko_user', JSON.stringify(credential.user));
     const name = credential.user.displayName || localStorage.getItem('toriko_name');
     if (name) localStorage.setItem('nick', name);
   } catch (error) {
@@ -4708,7 +4708,7 @@ if (auth) auth.onAuthStateChanged(user => {
 
   authElement('authBox').style.display = 'none';
   authElement('playersBox').style.display = 'block';
-  localStorage.setItem('toriko_user', user.uid);
+  localStorage.setItem('toriko_user', JSON.stringify(user));
   const name = user.displayName || localStorage.getItem('toriko_name') || 'Hráč';
   localStorage.setItem('toriko_name', name);
   localStorage.setItem('nick', name);
