@@ -21,7 +21,7 @@
 }
 </style>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>Toriko City G77</title>
   
   <style>*, ::before, ::after {
@@ -172,6 +172,8 @@
 html,
 :host {
   line-height: 1.5;
+  overscroll-behavior-y: none;
+  touch-action: manipulation;
   /* 1 */
   -webkit-text-size-adjust: 100%;
   /* 2 */
@@ -197,6 +199,8 @@ html,
 
 body {
   margin: 0;
+  overscroll-behavior-y: none;
+  touch-action: manipulation;
   /* 1 */
   line-height: inherit;
   /* 2 */
@@ -4606,6 +4610,9 @@ if (firebaseAvailable) {
 const auth = firebaseAvailable ? firebase.auth() : null;
 const db = firebaseAvailable ? firebase.database() : null;
 const authElement = id => document.getElementById(id);
+if (localStorage.getItem('toriko_user')) {
+  authElement('authBox').style.display = 'none';
+}
 let me = null;
 let allUsers = {};
 let allFollows = {};
@@ -4642,6 +4649,7 @@ async function register() {
     await credential.user.updateProfile({ displayName: name });
     localStorage.setItem('toriko_hasAccount', '1');
     localStorage.setItem('nick', name);
+    localStorage.setItem('toriko_user', credential.user.uid);
   } catch (error) {
     msg(error.message);
   }
@@ -4655,6 +4663,7 @@ async function login() {
       authElement('logPass').value
     );
     localStorage.setItem('toriko_hasAccount', '1');
+    localStorage.setItem('toriko_user', credential.user.uid);
     const name = credential.user.displayName || localStorage.getItem('toriko_name');
     if (name) localStorage.setItem('nick', name);
   } catch (error) {
@@ -4687,7 +4696,11 @@ if (auth) auth.onAuthStateChanged(user => {
   if (previousUid !== (user && user.uid)) stopPlayerListeners();
 
   if (!user) {
-    authElement('authBox').style.display = 'flex';
+    if (!localStorage.getItem('toriko_user')) {
+      authElement('authBox').style.display = 'flex';
+    } else {
+      authElement('authBox').style.display = 'none';
+    }
     authElement('playersBox').style.display = 'none';
     if (localStorage.getItem('toriko_hasAccount')) showLogin();
     return;
@@ -4695,6 +4708,7 @@ if (auth) auth.onAuthStateChanged(user => {
 
   authElement('authBox').style.display = 'none';
   authElement('playersBox').style.display = 'block';
+  localStorage.setItem('toriko_user', user.uid);
   const name = user.displayName || localStorage.getItem('toriko_name') || 'Hráč';
   localStorage.setItem('toriko_name', name);
   localStorage.setItem('nick', name);
@@ -4726,7 +4740,11 @@ if (auth) auth.onAuthStateChanged(user => {
   }
 });
 else {
-  authElement('authBox').style.display = 'flex';
+  if (!localStorage.getItem('toriko_user')) {
+    authElement('authBox').style.display = 'flex';
+  } else {
+    authElement('authBox').style.display = 'none';
+  }
   authElement('playersBox').style.display = 'none';
   msg('Firebase se nepodařilo načíst. Zkontroluj připojení a obnov stránku.');
 }
@@ -4735,6 +4753,8 @@ async function logout() {
   if (!auth) return msg('Firebase se nepodařilo načíst. Zkontroluj připojení a obnov stránku.');
   try {
     await auth.signOut();
+    localStorage.removeItem('toriko_user');
+    localStorage.removeItem('toriko_hasAccount');
   } catch (error) {
     authElement('playersMsg').textContent = 'Nepodařilo se odhlásit: ' + error.message;
   }
